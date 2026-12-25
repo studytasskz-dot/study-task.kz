@@ -3174,6 +3174,7 @@ async function collectCancelledLessons() {
     for (const entry of latestByDateTime(await readStudentLessonHistory(student.id)).values()) {
       if (entry.attendance !== false || entry.date < since) continue;
       const mk = bySource.get(`${student.id}|${entry.date}|${entry.time}`) || null;
+      if (entry.writtenOff || mk) continue; // списанные и уже назначенные уходят из списка
       const unexcused = entry.counted === true;
       items.push({
         key: `${student.id}|${entry.date}|${entry.time}`, studentId: student.id, studentName: personName(student), studentClass: student.studentClass || '',
@@ -3216,6 +3217,24 @@ app.put('/api/admin/cancelled-lessons/reason', requireAdmin, async (req, res) =>
     await recordAdminAuditSafely(req.adminSession.sub, 'Изменена причина отмены занятия', `${personName(student)}, ${date} ${time}: ${found.counted ? 'неуважительная' : 'уважительная'} — ${found.label}`);
     res.json({ ok: true });
   } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось изменить причину.' }); }
+});
+
+/* «Списать занятие»: отмена считается проведённой (оплата списывается), из списка отменённых оно уходит */
+app.post('/api/admin/cancelled-lessons/write-off', requireAdmin, async (req, res) => {
+  const { studentId, date, time } = req.body || {};
+  try {
+    await refreshAccounts();
+    const student = accounts.find((account) => account.id === studentId && account.role === 'student');
+    if (!student) return res.status(404).json({ error: 'Ученик не найден.' });
+    const history = await readStudentLessonHistory(student.id);
+    const entry = latestByDateTime(history).get(`${date}T${time}`);
+    if (!entry || entry.attendance !== false) return res.status(404).json({ error: 'Отмена этого занятия не найдена.' });
+    const next = history.map((item) => item.id === entry.id ? { ...item, counted: true, writtenOff: true, writtenOffAt: new Date().toISOString() } : item);
+    await writeStudentLessonHistory(student.id, next);
+    cancelledCache.at = 0;
+    await recordAdminAuditSafely(req.adminSession.sub, 'Списано отменённое занятие', `${personName(student)}, ${date} ${time}`);
+    res.json({ ok: true });
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось списать занятие.' }); }
 });
 
 app.get('/api/admin/makeups', requireAdmin, async (_req, res) => {
