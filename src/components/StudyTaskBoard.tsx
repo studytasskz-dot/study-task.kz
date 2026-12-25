@@ -349,7 +349,8 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
   const draw = useCallback(() => {
     drawQueued.current = false;
     const cv = canvasRef.current; const ov = overlayRef.current;
-    const bctx = cv?.getContext('2d'); const ctx = ov?.getContext('2d', { desynchronized: true } as CanvasRenderingContext2DSettings);
+    const bctx = cv?.getContext('2d'); /* без desynchronized: этот режим выводит холст мимо compositor, из-за чего он чёрный поверх другого слоя и пропадает при записи/показе экрана */
+    const ctx = ov?.getContext('2d');
     if (!cv || !ov || !bctx || !ctx) return;
     const dpr = getDpr();
     const W = cv.width / dpr, H = cv.height / dpr;
