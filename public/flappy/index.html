@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Study Task Fly</title>
+  <link rel="preload" as="image" href="./st-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="./style.css?v=20261025-close1">
+</head>
+<body>
+
+<div id="gameWrapper">
+  <canvas id="gameCanvas"></canvas>
+  <div id="tapZone" aria-hidden="true"></div>
+
+  <div id="ui">
+    <div id="score">0</div>
+    <div id="queueStatus">Пройдено: 0</div>
+    <div id="coinDisplay"><span class="st-coin" aria-hidden="true"><b>ST</b></span> <span id="coinCount">0</span></div>
+    <div id="topControls">
+      <button class="ctrl-btn" id="pauseBtn" onclick="togglePause()"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+    </div>
+  </div>
+
+  <button class="ctrl-btn" id="closeGameBtn" type="button" aria-label="Закрыть игру" title="Закрыть игру" onclick="closeGame()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+  <div id="audioControls">
+    <button class="ctrl-btn" id="musicBtn" type="button" aria-label="Музыка" aria-pressed="true" title="Выключить музыку" onclick="audio.toggleMusic(); syncAudioButtons()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button>
+    <button class="ctrl-btn" id="sfxBtn" type="button" aria-label="Звуки" aria-pressed="true" title="Выключить звуки" onclick="audio.toggleSfx(); syncAudioButtons()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+  </div>
+
+  <div id="startScreen">
+    <div class="badge">Study Task • мини-игра</div>
+    <div class="character-preview">🎮</div>
+    <div class="logo">Sky Quest</div>
+    <div class="subtitle" style="margin-bottom:8px;">STUDY TASK</div>
+    <div class="game-title">Лети сквозь задания!</div>
+    <div class="game-tagline">Прокачивай реакцию и собирай койны, уклоняясь от стопок домашки</div>
+    <button class="btn" onclick="startGame()">▶ Играть</button>
+    <div class="hint">Зажми экран / Пробел — лететь, отпусти — падать</div>
+    <div id="startCoinBalance"><span class="st-coin" aria-hidden="true"><b>ST</b></span> Койны — у тебя <span id="startCoinCount">0</span></div>
+  </div>
+
+  <div id="gameOverScreen">
+    <button id="homeBtn" onclick="goToMainMenu()">← Меню</button>
+    <div id="medal">⭐</div>
+    <div id="goTitle">ЕЩЁ РАЗ!</div>
+    <div id="goMessage"></div>
+    <div class="divider"></div>
+    <div id="goScore">Счёт: <span id="finalScore">0</span></div>
+    <div id="goBestScore">Рекорд: <span id="bestScoreDisplay">0</span></div>
+    <div id="goCoins">+0 койнов за раунд</div>
+    <div id="goTotalCoins">Всего койнов: 0</div>
+    <button class="btn" onclick="startGame()">↩ Ещё раз</button>
+    <button id="continueBtn" class="btn btn-coin" onclick="continueByCoin()"><span class="st-coin" aria-hidden="true"><b>ST</b></span> Продолжить за 5 койнов</button>
+    <div class="hint">Каждый заход — новый рекорд!</div>
+  </div>
+
+  <div id="pauseScreen">
+    <div class="pause-title">ПАУЗА</div>
+    <button class="btn" onclick="togglePause()">▶ Продолжить</button>
+    <button class="btn-outline" onclick="goToMainMenu()">← В меню</button>
+  </div>
+
+</div>
+
+<script src="./game.js?v=20261025-rank1"></script>
+</body>
+</html>

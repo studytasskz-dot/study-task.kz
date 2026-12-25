@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Школьный спринт — Study Task</title>
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-box"><span class="hud-l">Счёт</span><b id="hScore">0</b></div>
+    <div class="hud-box mid"><span class="hud-l">Время</span><b id="hTime">0:00</b></div>
+    <div class="hud-box"><span class="hud-l">Койны</span><b id="hStars">ST 0</b></div>
+    <button id="pauseBtn" class="round" type="button" aria-label="Пауза"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+  </div>
+  <div id="hint" hidden>Свайпай влево и вправо — меняй дорожки.<br>Вверх — прыжок. Вниз — кувырок.</div>
+  <div id="note" hidden></div>
+
+  <button id="closeBtn" class="round" type="button" aria-label="Закрыть игру" title="Закрыть игру"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+  <section id="menu" class="screen">
+    <img class="logo" src="../flappy/st-logo.webp" alt="" width="64" height="64">
+    <div class="kicker">Study Task • мини-игра</div>
+    <h1>Школьный спринт</h1>
+    <p class="lead">Беги по коридору, собирай койны и не врезайся в препятствия. Бегай как можно дольше: чем дольше держишься, тем быстрее бег.</p>
+    <div class="stats"><div><span>Лучшая дистанция</span><b id="mDist">—</b></div><div><span>Максимальный счёт</span><b id="mScore">—</b></div></div>
+    <button id="playBtn" class="btn" type="button">▶ Играть</button>
+    <div class="how">
+      <div><i>⬅ ➡</i> дорожка</div><div><i>⬆</i> прыжок</div><div><i>⬇</i> кувырок</div>
+    </div>
+    <div class="how small">ПК: стрелки или WASD · пробел — прыжок · P — пауза</div>
+    <ol id="top" class="top"></ol>
+    <div class="toggles"><button id="sndBtn" type="button" class="chip">🔊 Звук</button><button id="fxBtn" type="button" class="chip">✨ Анимации</button></div>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <h2>Пауза</h2>
+    <button id="resumeBtn" class="btn" type="button">▶ Продолжить</button>
+    <button id="toMenuBtn" class="btn ghost" type="button">В меню</button>
+    <div class="toggles"><button id="sndBtn2" type="button" class="chip">🔊 Звук</button><button id="fxBtn2" type="button" class="chip">✨ Анимации</button></div>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <div id="rTitle" class="r-title">Раунд окончен</div>
+    <div class="r-score"><span>Счёт</span><b id="rScore">0</b></div>
+    <div class="stats three"><div><span>Дистанция</span><b id="rDist">0 м</b></div><div><span>Койны</span><b id="rStars">0</b></div><div><span>Лучший счёт</span><b id="rBest">—</b></div></div>
+    <div id="rSave" class="save"></div>
+    <button id="againBtn" class="btn" type="button">↻ Играть снова</button>
+    <button id="retryBtn" class="btn ghost" type="button" hidden>Повторить сохранение</button>
+    <button id="menuBtn" class="btn ghost" type="button">В меню</button>
+  </section>
+</div>
+<script src="./core.js?v=5"></script>
+<script src="./game.js?v=5"></script>
+</body>
+</html>
