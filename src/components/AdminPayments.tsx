@@ -239,6 +239,7 @@ export default function AdminPayments({ students, lessons, history = [], teacher
     const weekEndKey = formatDay(weekEnd); const monthEndKey = formatDay(monthEnd);
     const expected: { id: string; name: string; date: string; amount: number }[] = [];
     for (const row of rows) {
+      if (row.level === 'vacation' || row.student.vacation) continue; // на каникулах оплату не ждём
       if (!row.last || !row.perWeek || row.last.lessons <= 0 || row.last.amount <= 0) continue;
       for (let step = 0; step < 12; step += 1) {
         /* оплата приходит в день первого неоплаченного занятия, а не за последним оплаченным: берём (остаток + 1)-е занятие */

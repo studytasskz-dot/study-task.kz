@@ -20,6 +20,7 @@ const UserPortalPage = lazy(() => import('./components/AuthPages').then((module)
 const PublicTest = lazy(() => import('./components/PublicTest'));
 const DiagnosticReportPage = lazy(() => import('./components/DiagnosticReportPage'));
 const SharedBoardPage = lazy(() => import('./components/SharedBoardPage'));
+const BoardLitePage = lazy(() => import('./components/BoardLitePage'));
 const LessonRoom = lazy(() => import('./components/LessonRoom'));
 const TrialBooking = lazy(() => import('./components/TrialBooking'));
 const IntensiveSignup = lazy(() => import('./components/IntensiveSignup'));
@@ -243,6 +244,9 @@ export default function App() {
   }
   if (window.location.pathname === '/lesson' || window.location.pathname.startsWith('/lesson/') || window.location.pathname.startsWith('/join/')) {
     return withPageLoading(<LessonRoom />);
+  }
+  if (window.location.pathname === '/board-lite' || window.location.pathname === '/board-lite/') {
+    return withPageLoading(<BoardLitePage />);
   }
   if (window.location.pathname.startsWith('/board/') && window.location.pathname.length > 8) {
     return withPageLoading(<SharedBoardPage />);

@@ -3249,6 +3249,40 @@ app.get('/api/admin/makeups', requireAdmin, async (_req, res) => {
   } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось загрузить отработки.' }); }
 });
 
+/* Свободные часы для отработки на выбранную дату: учитываем расписание преподавателя и ученика, другие отработки, пробные, каникулы и прошедшее время */
+app.get('/api/admin/makeups/free-hours', requireAdmin, async (req, res) => {
+  try {
+    await refreshAccounts();
+    const date = String(req.query.date || '');
+    const student = accounts.find((account) => account.id === req.query.studentId && account.role === 'student' && account.status !== 'withdrawn');
+    if (!student) return res.status(404).json({ error: 'Ученик не найден.' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: 'Некорректная дата.' });
+    const teacher = accounts.find((account) => account.id === student.teacherId && account.role === 'teacher');
+    if (!teacher) return res.status(400).json({ error: 'У ученика не назначен преподаватель.' });
+    const day = weekdayOfDateKey(date);
+    const schedule = await readWeeklyScheduleData();
+    const list = (await readMakeups()).filter((item) => item.status === 'scheduled' && item.date === date);
+    const trialHours = new Set();
+    for (const trial of await readTrialLessons()) {
+      if (!isActiveTrial(trial) || trial.teacherId !== teacher.id) continue;
+      const at = new Date(getTrialScheduledAt(trial));
+      if (astanaDateKeyOf(at) === date) trialHours.add(Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', hour: '2-digit', hourCycle: 'h23' }).format(at)));
+    }
+    const free = [];
+    for (let hour = 8; hour <= 21; hour += 1) {
+      const start = lessonStartAt(date, hour);
+      if (start.getTime() + LESSON_MINUTES * 60000 <= Date.now()) continue;
+      if (onVacationAt(student, start.getTime())) continue;
+      if ((schedule.lessons || []).some((lesson) => lesson.day === day && lesson.hour === hour && (lesson.teacherId === teacher.id || lesson.studentId === student.id))) continue;
+      if (list.some((item) => item.hour === hour && (item.teacherId === teacher.id || item.studentId === student.id))) continue;
+      if (trialHours.has(hour)) continue;
+      free.push(hour);
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ date, teacherName: personName(teacher), free });
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось загрузить свободное время.' }); }
+});
+
 app.post('/api/admin/makeups', requireAdmin, async (req, res) => {
   const { studentId, sourceDate, sourceTime, date, hour } = req.body || {};
   try {

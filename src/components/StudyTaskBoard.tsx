@@ -37,6 +37,8 @@ const WORLD_W = 3200, WORLD_H = 2000; // рабочая область доск�
 const GRID = 40;
 const FONT = 'system-ui, "Segoe UI", Roboto, sans-serif';
 const HIST = 200;
+let dprCap = 2; // ограничиваем плотность пикселей: на экранах 3x холст в 9 раз тяжелее, а на глаз разницы почти нет
+const getDpr = () => Math.min(window.devicePixelRatio || 1, dprCap);
 
 let uid = Date.now() % 1_000_000_000;
 const nid = () => ++uid;
@@ -184,12 +186,18 @@ async function prepareImage(file: File): Promise<{ src: string; w: number; h: nu
 // ---------- rendering ----------
 // толщина не зависит от нажима: всегда та, что выбрана
 function pressureWidth(_p: number) { return 1; }
-function drawObj(ctx: CanvasRenderingContext2D, o: Obj) {
+function drawObj(ctx: CanvasRenderingContext2D, o: Obj, ds = 0, fast = false) {
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = o.c; ctx.fillStyle = o.c; ctx.lineWidth = o.w;
   if (o.k === 'pen' || o.k === 'marker') {
-    const p = o.pts || [];
-    if (o.k === 'marker') { ctx.globalAlpha = 0.35; ctx.globalCompositeOperation = 'multiply'; ctx.lineWidth = o.w * 3; ctx.lineCap = 'butt'; }
+    let p = o.pts || [];
+    /* точки гуще, чем в 1 пиксель экрана, не нужны: линия выглядит так же, а рисуется быстрее */
+    if (ds > 0 && p.length > 6) {
+      const q: Pt[] = [p[0]]; let l = p[0];
+      for (let i = 1; i < p.length - 1; i++) { const a = p[i]; if (Math.abs(a[0] - l[0]) + Math.abs(a[1] - l[1]) >= ds) { q.push(a); l = a; } }
+      q.push(p[p.length - 1]); p = q;
+    }
+    if (o.k === 'marker') { ctx.globalAlpha = 0.35; if (!fast) ctx.globalCompositeOperation = 'multiply'; ctx.lineWidth = o.w * 3; ctx.lineCap = 'butt'; }
     if (p.length === 1) {
       ctx.beginPath(); ctx.arc(p[0][0], p[0][1], Math.max(0.6, (o.k === 'marker' ? o.w * 1.5 : o.w * pressureWidth(p[0][2]) / 2)), 0, Math.PI * 2); ctx.fill();
     } else if (p.length > 1) {
@@ -261,11 +269,16 @@ const authorId = (() => {
   } catch { return Math.random().toString(36).slice(2, 12); }
 })();
 
-export default function StudyTaskBoard({ shareToken, guestName, embedded, restricted, materials, canUploadMaterials }: { shareToken?: string; guestName?: string; embedded?: boolean; restricted?: boolean; materials?: boolean; canUploadMaterials?: boolean } = {}) {
+export default function StudyTaskBoard({ shareToken, guestName, embedded, restricted, materials, canUploadMaterials, lite }: { lite?: boolean; shareToken?: string; guestName?: string; embedded?: boolean; restricted?: boolean; materials?: boolean; canUploadMaterials?: boolean } = {}) {
   const guest = !!shareToken;
+  dprCap = lite ? 1.25 : 2;
   const wrapRef = useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const overlayRef = useRef<HTMLCanvasElement>(null); // живой слой: штрих в процессе, выделение, курсоры (базовый холст не трогается)
+  const fastUntil = useRef(0);
+  const fastTimer = useRef(0);
+  const bumpTimer = useRef(0);
   const [, bump] = useReducer((n: number) => n + 1, 0);
 
   const [tool, setToolState] = useState<Tool>('pen');
@@ -325,7 +338,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
   const eraserEndRef = useRef(false);
   const drawQueued = useRef(false);
   /* кэш статичной сцены (сетка + готовые объекты): при рисовании/наведении перерисовывается только живой штрих */
-  const sceneRef = useRef<{ cv: HTMLCanvasElement; key: string; objs: Obj[] | null } | null>(null);
+  const sceneRef = useRef<{ key: string; objs: Obj[] | null; n: number; vx: number; vy: number; vs: number } | null>(null);
   const st = useRef({ tool, color, width, fill, gridMode, penOnly, editor });
   st.current = { tool, color, width, fill, gridMode, penOnly, editor };
 
@@ -335,9 +348,10 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
   // ----- drawing -----
   const draw = useCallback(() => {
     drawQueued.current = false;
-    const cv = canvasRef.current; const ctx = cv?.getContext('2d', { desynchronized: true } as CanvasRenderingContext2DSettings);
-    if (!cv || !ctx) return;
-    const dpr = window.devicePixelRatio || 1;
+    const cv = canvasRef.current; const ov = overlayRef.current;
+    const bctx = cv?.getContext('2d'); const ctx = ov?.getContext('2d', { desynchronized: true } as CanvasRenderingContext2DSettings);
+    if (!cv || !ov || !bctx || !ctx) return;
+    const dpr = getDpr();
     const W = cv.width / dpr, H = cv.height / dpr;
     // доска ограничена: нельзя уехать за края рабочей области
     {
@@ -357,39 +371,53 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
     let excl = '';
     if ((prev && prev.size) || hid.size) { const ids: number[] = []; prev?.forEach((_, id) => ids.push(id)); hid.forEach((id) => ids.push(id)); excl = ids.sort((a, b) => a - b).join(','); }
     const gm = st.current.gridMode;
-    const key = `${cv.width}x${cv.height}|${vx}|${vy}|${s}|${gm}|${curRef.current}|${imgVer}|${excl}`;
+    const nowMs = performance.now();
+    const sc0 = sceneRef.current;
+    /* пока лист двигают или масштабируют, рисуем упрощённо (редкие точки, без наложения маркера), через долю секунды дорисовываем красиво */
+    if (sc0 && (sc0.vx !== vx || sc0.vy !== vy || sc0.vs !== s)) { fastUntil.current = nowMs + 160; window.clearTimeout(fastTimer.current); fastTimer.current = window.setTimeout(requestDraw, 190); }
+    const fast = nowMs < fastUntil.current;
+    const key = `${cv.width}x${cv.height}|${vx}|${vy}|${s}|${gm}|${curRef.current}|${imgVer}|${excl}|${fast ? 1 : 0}`;
     let scene = sceneRef.current;
-    if (!scene) { scene = { cv: document.createElement('canvas'), key: '', objs: null }; sceneRef.current = scene; }
-    if (scene.key !== key || scene.objs !== objs) {
-      if (scene.cv.width !== cv.width || scene.cv.height !== cv.height) { scene.cv.width = cv.width; scene.cv.height = cv.height; }
-      const sc = scene.cv.getContext('2d');
-      if (!sc) return;
-      sc.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sc.fillStyle = '#e6ecf7'; sc.fillRect(0, 0, W, H);
-      sc.fillStyle = '#ffffff'; sc.fillRect(vx, vy, WORLD_W * s, WORLD_H * s);
-      sc.strokeStyle = '#b9c6e0'; sc.lineWidth = 1; sc.strokeRect(vx - 0.5, vy - 0.5, WORLD_W * s + 1, WORLD_H * s + 1);
+    if (!scene) { scene = { key: '', objs: null, n: 0, vx, vy, vs: s }; sceneRef.current = scene; }
+    const ds = (fast ? 2.5 : 0.6) / s;
+    const prefixSame = !!scene.objs && scene.key === key && objs.length > scene.n && scene.n === scene.objs.length && (() => { for (let i = 0; i < scene.n; i++) if (objs[i] !== scene.objs![i]) return false; return true; })();
+    if (prefixSame) {
+      /* дорисовали штрих: добавляем только новые объекты поверх готовой сцены, без полной перерисовки */
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bctx.save(); bctx.translate(vx, vy); bctx.scale(s, s);
+      const wx0 = -vx / s, wy0 = -vy / s, wx1 = (W - vx) / s, wy1 = (H - vy) / s;
+      for (let i = scene.n; i < objs.length; i++) {
+        const o = objs[i]; if (hid.has(o.id) || prev?.has(o.id)) continue;
+        const b = bbox(o); if (b[2] < wx0 || b[0] > wx1 || b[3] < wy0 || b[1] > wy1) continue;
+        drawObj(bctx, o, ds, fast);
+      }
+      bctx.restore(); scene.objs = objs; scene.n = objs.length;
+    } else if (scene.key !== key || scene.objs !== objs) {
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bctx.fillStyle = '#e6ecf7'; bctx.fillRect(0, 0, W, H);
+      bctx.fillStyle = '#ffffff'; bctx.fillRect(vx, vy, WORLD_W * s, WORLD_H * s);
+      bctx.strokeStyle = '#b9c6e0'; bctx.lineWidth = 1; bctx.strokeRect(vx - 0.5, vy - 0.5, WORLD_W * s + 1, WORLD_H * s + 1);
       if (gm) {
-        sc.save(); sc.beginPath(); sc.rect(vx, vy, WORLD_W * s, WORLD_H * s); sc.clip();
+        bctx.save(); bctx.beginPath(); bctx.rect(vx, vy, WORLD_W * s, WORLD_H * s); bctx.clip();
         let step = GRID * s; while (step < 14) step *= 2;
         const ox = ((vx % step) + step) % step, oy = ((vy % step) + step) % step;
-        sc.strokeStyle = '#dbe4f5'; sc.fillStyle = '#b9c6e0'; sc.lineWidth = 1;
-        if (gm === 1) { sc.beginPath(); for (let x = ox; x < W; x += step) { sc.moveTo(Math.round(x) + 0.5, 0); sc.lineTo(Math.round(x) + 0.5, H); } for (let y = oy; y < H; y += step) { sc.moveTo(0, Math.round(y) + 0.5); sc.lineTo(W, Math.round(y) + 0.5); } sc.stroke(); }
-        else for (let x = ox; x < W; x += step) for (let y = oy; y < H; y += step) sc.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
-        sc.restore();
+        bctx.strokeStyle = '#dbe4f5'; bctx.fillStyle = '#b9c6e0'; bctx.lineWidth = 1;
+        if (gm === 1) { bctx.beginPath(); for (let x = ox; x < W; x += step) { bctx.moveTo(Math.round(x) + 0.5, 0); bctx.lineTo(Math.round(x) + 0.5, H); } for (let y = oy; y < H; y += step) { bctx.moveTo(0, Math.round(y) + 0.5); bctx.lineTo(W, Math.round(y) + 0.5); } bctx.stroke(); }
+        else for (let x = ox; x < W; x += step) for (let y = oy; y < H; y += step) bctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+        bctx.restore();
       }
-      sc.save(); sc.translate(vx, vy); sc.scale(s, s);
+      bctx.save(); bctx.translate(vx, vy); bctx.scale(s, s);
       const wx0 = -vx / s, wy0 = -vy / s, wx1 = (W - vx) / s, wy1 = (H - vy) / s;
       for (const o of objs) {
         if (hid.has(o.id) || prev?.has(o.id)) continue;
         const b = bbox(o);
         if (b[2] < wx0 || b[0] > wx1 || b[3] < wy0 || b[1] > wy1) continue; // вне экрана
-        drawObj(sc, o);
+        drawObj(bctx, o, ds, fast);
       }
-      sc.restore();
-      scene.key = key; scene.objs = objs;
+      bctx.restore();
+      scene.key = key; scene.objs = objs; scene.n = objs.length; scene.vx = vx; scene.vy = vy; scene.vs = s;
     }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(scene.cv, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, ov.width, ov.height);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.save(); ctx.translate(vx, vy); ctx.scale(s, s);
     if (prev) prev.forEach((o, id) => { if (!hid.has(id)) drawObj(ctx, o); });
@@ -461,15 +489,24 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
 
   // ----- state changes -----
   const changed = () => { bump(); requestDraw(); };
+  /* масштаб и сдвиг: перерисовываем холст сразу, а React-часть (проценты, подписи) обновляем не чаще раза в 120 мс */
+  const viewChanged = () => { requestDraw(); if (!bumpTimer.current) bumpTimer.current = window.setTimeout(() => { bumpTimer.current = 0; bump(); }, 120); };
   const save = useRef<number | undefined>(undefined);
+  const flushSave = () => {
+    if (guest) return;
+    save.current = undefined;
+    const arr = pagesRef.current.map((p) => p.objs);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ pages: arr, cur: curRef.current })); }
+    catch { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ pages: arr.map((l) => l.filter((o) => o.k !== 'img')), cur: curRef.current })); } catch { /* storage full or blocked */ } }
+  };
+  /* сохранение в браузер откладываем до простоя: сериализация всей доски (особенно с картинками) не должна рвать рисование */
   const scheduleSave = () => {
     if (guest) return;
     window.clearTimeout(save.current);
     save.current = window.setTimeout(() => {
-      const arr = pagesRef.current.map((p) => p.objs);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ pages: arr, cur: curRef.current })); }
-      catch { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ pages: arr.map((l) => l.filter((o) => o.k !== 'img')), cur: curRef.current })); } catch { /* storage full or blocked */ } }
-    }, 1500);
+      const idle = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (idle) idle(flushSave, { timeout: 4000 }); else flushSave();
+    }, 2500);
   };
   const sendDiff = (pageId: string, d: Diff) => {
     const c = collabRef.current; if (!c) return;
@@ -733,7 +770,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
   };
   const zoomAt = (sx: number, sy: number, f: number) => {
     const v = viewRef.current; const ns = Math.max(0.15, Math.min(6, v.s * f)); const k = ns / v.s;
-    viewRef.current = { s: ns, x: sx - (sx - v.x) * k, y: sy - (sy - v.y) * k }; changed();
+    viewRef.current = { s: ns, x: sx - (sx - v.x) * k, y: sy - (sy - v.y) * k }; viewChanged();
   };
   const zoomCenter = (f: number) => { const r = canvasRef.current?.getBoundingClientRect(); if (r) zoomAt(r.width / 2, r.height / 2, f); };
   const resetView = () => { viewRef.current = { x: 60, y: 60, s: 1 }; changed(); };
@@ -963,7 +1000,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
         const cx = (pts[0].x + pts[1].x) / 2 - r.left, cy = (pts[0].y + pts[1].y) / 2 - r.top;
         const ns = Math.max(0.15, Math.min(8, pc.s0 * Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) / pc.d0));
         viewRef.current = { s: ns, x: cx - pc.wx * ns, y: cy - pc.wy * ns };
-        changed(); return;
+        viewChanged(); return;
       }
       if (gestureRef.current) return;
     }
@@ -1059,9 +1096,11 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
   useEffect(() => {
     const cv = canvasRef.current, area = areaRef.current; if (!cv || !area) return;
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1; const r = area.getBoundingClientRect();
+      const dpr = getDpr(); const r = area.getBoundingClientRect();
       cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
-      cv.style.width = `${r.width}px`; cv.style.height = `${r.height}px`; requestDraw();
+      cv.style.width = `${r.width}px`; cv.style.height = `${r.height}px`;
+      const ov = overlayRef.current; if (ov) { ov.width = cv.width; ov.height = cv.height; ov.style.width = cv.style.width; ov.style.height = cv.style.height; }
+      sceneRef.current = null; requestDraw();
     };
     resize();
     const ro = new ResizeObserver(resize); ro.observe(area);
@@ -1069,7 +1108,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
       e.preventDefault();
       const r = cv.getBoundingClientRect();
       if (e.ctrlKey || e.metaKey) zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0025));
-      else { viewRef.current = { ...viewRef.current, x: viewRef.current.x - e.deltaX, y: viewRef.current.y - e.deltaY }; changed(); }
+      else { viewRef.current = { ...viewRef.current, x: viewRef.current.x - e.deltaX, y: viewRef.current.y - e.deltaY }; viewChanged(); }
     };
     cv.addEventListener('wheel', wheel, { passive: false });
     const fsc = () => { if (!document.fullscreenElement && nativeFs.current) { nativeFs.current = false; setCssFs(false); } setTimeout(resize, 50); };
@@ -1135,9 +1174,11 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
       if (files.length) { e.preventDefault(); void api.current.insertImages(files); return; }
       if (clipboard.length) { e.preventDefault(); api.current.pasteClip(); }
     };
+    const onHide = () => { if (save.current) { window.clearTimeout(save.current); flushSave(); } };
+    window.addEventListener('pagehide', onHide);
     window.addEventListener('paste', onPaste);
     onImgLoad = () => requestDraw();
-    return () => { window.removeEventListener('paste', onPaste); onImgLoad = null; };
+    return () => { window.removeEventListener('paste', onPaste); window.removeEventListener('pagehide', onHide); onImgLoad = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { requestDraw(); }, [gridMode, tool, sel, requestDraw]);
@@ -1153,6 +1194,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cssFs]);
   useEffect(() => {
+    if (lite && !shareToken) return;
     if (shareToken) { connectRoom(shareToken, guestName || ''); return () => { collabRef.current?.close(); collabRef.current = null; }; }
     let saved: string | null = null;
     try { saved = localStorage.getItem(shareKey()); } catch { /* ignore */ }
@@ -1161,6 +1203,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shareToken]);
   useEffect(() => {
+    if (lite) return;
     const id = window.setInterval(() => {
       const now = performance.now(); let ch = cursors.current.size > 0;
       remoteLive.current.forEach((o, k) => { if (now - o.t > 10000) { remoteLive.current.delete(k); ch = true; } });
@@ -1186,7 +1229,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
   const edView = editor ? viewRef.current : null;
 
   return (
-    <section ref={wrapRef} className={`flex flex-col gap-2 bg-bg ${isFs ? 'fixed inset-0 z-[9999]' : embedded ? 'relative h-full' : ''}`} style={isFs ? { height: '100dvh' } : undefined} aria-label="Study Task board">
+    <section ref={wrapRef} className={`flex flex-col gap-2 bg-bg ${isFs ? 'fixed inset-0 z-[9999]' : lite ? 'h-[100dvh] p-2' : embedded ? 'relative h-full' : ''}`} style={isFs ? { height: '100dvh' } : undefined} aria-label="Study Task board">
       <div className={compact ? (toolsOpen ? 'absolute inset-x-2 z-30 rounded-2xl border border-border bg-white p-2 shadow-2xl' : 'hidden') : 'relative rounded-2xl border border-border bg-white p-2 shadow-sm'} style={isFs ? { top: 'calc(max(8px, env(safe-area-inset-top)) + 52px)' } : embedded ? { top: 56 } : undefined}>
         <div className="flex flex-wrap items-center gap-1.5">
           {TOOLS.map(({ id, label, key, Icon }) => (
@@ -1213,7 +1256,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
             </button>
           )}
           <div className="relative ml-auto flex items-center gap-1.5">
-            {guest ? (
+            {lite ? null : guest ? (
               <span className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-primary-light px-3 text-xs font-bold text-primary" title="Вы работаете на общей доске вместе с остальными">
                 <Users className="h-4 w-4" />{shareState?.status === 'gone' ? 'Доступ закрыт' : shareState?.status === 'open' ? `На доске: ${shareState.users.length}` : 'Подключение…'}
               </span>
@@ -1288,16 +1331,17 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
         {matToken && matOpen && <MaterialsPanel token={matToken} items={matItems} canUpload={!!canUploadMaterials} onItems={setMatItems} onOpen={setMatView} onDropToBoard={(it, x, y) => void dropMaterial(it, x, y)} />}
       </div>
 
-      <div className={`relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm ${isFs ? 'min-h-0 flex-1 !rounded-none !border-0' : embedded ? 'min-h-0 flex-1' : 'h-[max(560px,calc(100vh-200px))]'}`} ref={areaRef}
+      <div className={`relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm ${isFs ? 'min-h-0 flex-1 !rounded-none !border-0' : lite || embedded ? 'min-h-0 flex-1' : 'h-[max(560px,calc(100vh-200px))]'}`} ref={areaRef}
         onDragOver={(e) => { if (Array.from(e.dataTransfer.types).includes('Files')) e.preventDefault(); }}
         onDrop={(e) => { const fl = (Array.from(e.dataTransfer.files) as File[]).filter((f) => f.type.startsWith('image/')); if (!fl.length) return; e.preventDefault(); const q = evPoint(e); void insertImages(fl, { wx: q.wx, wy: q.wy }); }}>
         <canvas ref={canvasRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onLeave} onDoubleClick={onDouble}
           onContextMenu={(e) => e.preventDefault()} style={{ touchAction: 'none', cursor, display: 'block' }} aria-label="Белый лист" />
+        <canvas ref={overlayRef} aria-hidden="true" className="pointer-events-none absolute left-0 top-0" />
         {compact && <button type="button" onClick={() => setToolsOpen((v) => !v)} aria-label={toolsOpen ? 'Скрыть инструменты' : 'Показать инструменты'} aria-expanded={toolsOpen} className="absolute left-1/2 z-40 grid h-11 w-16 -translate-x-1/2 place-items-center rounded-full bg-slate-900/85 text-white shadow-lg active:scale-95" style={{ top: isFs ? 'max(8px, env(safe-area-inset-top))' : 8 }}><ChevronDown className={`h-6 w-6 transition-transform ${toolsOpen ? 'rotate-180' : ''}`} /></button>}
         {isFs && <button type="button" onClick={exitFs} aria-label="Выйти из полноэкранного режима" title="Выйти из полноэкранного режима (Esc)" className="absolute right-3 z-40 grid h-11 w-11 place-items-center rounded-full bg-slate-900/85 text-white shadow-lg active:scale-95" style={{ top: 'max(8px, env(safe-area-inset-top))' }}><X className="h-6 w-6" /></button>}
         {inlineVid && matToken && <InlineVideo src={materialFileUrl(matToken, inlineVid.item.id)} getRect={inlineRect} onClose={() => setInlineVid(null)} onExpand={() => { setMatView(inlineVid.item); setInlineVid(null); }} />}
         {matView && matToken && <MaterialPreview item={matView} token={matToken} onClose={() => setMatView(null)} />}
-        <img src="/static/ST.webp" alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute left-3 top-3 z-[5] h-9 w-9 select-none rounded-lg object-contain opacity-90" />
+        {!lite && <img src="/static/ST.webp" alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute left-3 top-3 z-[5] h-9 w-9 select-none rounded-lg object-contain opacity-90" />}
         {editor && edView && (
           <textarea id="stb-editor" autoFocus defaultValue={editor.text} onBlur={(e) => finishEditor(e.currentTarget.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); finishEditor(e.currentTarget.value); } }}
@@ -1347,6 +1391,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
       </div>
 
       <div className={`${isFs ? "hidden" : "flex"} flex-wrap items-center gap-1.5 rounded-2xl border border-border bg-white p-2 shadow-sm`} role="tablist" aria-label="Страницы доски">
+        {lite && <a href="/teacher" className="mr-1 inline-flex h-9 items-center rounded-lg border border-border px-3 text-xs font-bold text-primary hover:bg-primary-light" title="Вернуться в кабинет преподавателя">← В кабинет</a>}
         {pagesRef.current.map((_, i) => (
           <button key={i} type="button" role="tab" aria-selected={i === curRef.current} onClick={() => gotoPage(i)}
             className={`h-9 min-w-9 rounded-lg px-3 text-sm font-bold transition ${i === curRef.current ? 'bg-primary text-white shadow-sm' : 'border border-border bg-white text-muted hover:bg-primary-light'}`}>{i + 1}</button>

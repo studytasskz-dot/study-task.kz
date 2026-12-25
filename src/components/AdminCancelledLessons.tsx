@@ -28,7 +28,26 @@ export default function AdminCancelledLessons({ onCount }: { onCount?: (urgent: 
   const [editReason, setEditReason] = useState('');
   const [assignKey, setAssignKey] = useState('');
   const [assignDate, setAssignDate] = useState('');
-  const [assignHour, setAssignHour] = useState(16);
+  const [assignHour, setAssignHour] = useState<number | null>(null);
+  const [freeHours, setFreeHours] = useState<number[]>([]);
+  const [freeLoading, setFreeLoading] = useState(false);
+  const [freeError, setFreeError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  /* свободные часы подгружаем по выбранной дате: только те, где свободны и преподаватель ученика, и сам ученик */
+  useEffect(() => {
+    if (!assignKey || !assignDate) { setFreeHours([]); return; }
+    const item = (data?.items || []).find((entry) => entry.key === assignKey);
+    if (!item) return;
+    let cancelled = false;
+    setFreeLoading(true); setFreeError(''); setAssignHour(null);
+    fetch(`/api/admin/makeups/free-hours?studentId=${encodeURIComponent(item.studentId)}&date=${assignDate}`, { credentials: 'same-origin' })
+      .then(async (response) => { const result = await response.json().catch(() => null); if (!response.ok) throw new Error(result?.error || 'Не удалось загрузить свободное время.'); return result; })
+      .then((result) => { if (cancelled) return; const list: number[] = Array.isArray(result?.free) ? result.free : []; setFreeHours(list); setAssignHour(list[0] ?? null); })
+      .catch((reason) => { if (!cancelled) { setFreeHours([]); setFreeError(reason instanceof Error ? reason.message : 'Не удалось загрузить свободное время.'); } })
+      .finally(() => { if (!cancelled) setFreeLoading(false); });
+    return () => { cancelled = true; };
+  }, [assignKey, assignDate, data]);
 
   const load = useCallback(async (fresh = false) => {
     try {
@@ -42,7 +61,7 @@ export default function AdminCancelledLessons({ onCount }: { onCount?: (urgent: 
   useEffect(() => { void load(true); }, [load]);
 
   const call = async (key: string, url: string, init: RequestInit, done: string) => {
-    setBusy(key); setError(''); setNotice('');
+    setBusy(key); if (url === '/api/admin/makeups') setSaving(true); setError(''); setNotice('');
     try {
       const response = await fetch(url, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...init });
       const result = await response.json().catch(() => null);
@@ -50,7 +69,7 @@ export default function AdminCancelledLessons({ onCount }: { onCount?: (urgent: 
       setNotice(done); setEditKey(''); setAssignKey('');
       await load(true);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Не удалось выполнить действие.'); }
-    finally { setBusy(''); }
+    finally { setBusy(''); setSaving(false); }
   };
 
   const items = data?.items || [];
@@ -87,7 +106,7 @@ export default function AdminCancelledLessons({ onCount }: { onCount?: (urgent: 
                 <div className="flex flex-wrap items-center gap-2">
                   <button type="button" onClick={() => { setEditKey(editKey === item.key ? '' : item.key); setEditReason(item.reason); setAssignKey(''); }} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-border hover:bg-primary-light"><Pencil className="h-4 w-4" />Изменить причину</button>
                   <button type="button" disabled={busy === item.key} onClick={() => { if (window.confirm(`Списать занятие ${item.studentName} (${dateRu(item.date)}, ${item.time})? Оно будет засчитано как проведённое и уйдёт из списка.`)) void call(item.key, '/api/admin/cancelled-lessons/write-off', { method: 'POST', body: JSON.stringify({ studentId: item.studentId, date: item.date, time: item.time }) }, 'Занятие списано.'); }} className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-bold text-rose-600 ring-1 ring-rose-200 hover:bg-rose-50">Списать занятие</button>
-                  {!mk || mk.status === 'cancelled' ? <button type="button" onClick={() => { setAssignKey(assignKey === item.key ? '' : item.key); setAssignDate(todayKey()); setAssignHour(16); setEditKey(''); }} className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-sm font-bold text-white shadow hover:bg-primary-dark"><CalendarPlus className="h-4 w-4" />Назначить занятие</button> : null}
+                  {!mk || mk.status === 'cancelled' ? <button type="button" onClick={() => { setAssignKey(assignKey === item.key ? '' : item.key); setAssignDate(todayKey()); setAssignHour(null); setEditKey(''); }} className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-sm font-bold text-white shadow hover:bg-primary-dark"><CalendarPlus className="h-4 w-4" />Назначить занятие</button> : null}
                 </div>
               </div>
 
@@ -115,9 +134,15 @@ export default function AdminCancelledLessons({ onCount }: { onCount?: (urgent: 
               {assignKey === item.key && (
                 <div className="mt-3 flex flex-wrap items-end gap-3 rounded-xl bg-primary-light p-3">
                   <label className="text-sm font-semibold">Дата<input type="date" min={todayKey()} value={assignDate} onChange={(e) => setAssignDate(e.target.value)} className="mt-1 block rounded-xl border border-border bg-white px-3 py-2.5 text-sm" /></label>
-                  <label className="text-sm font-semibold">Время<select value={assignHour} onChange={(e) => setAssignHour(Number(e.target.value))} className="mt-1 block rounded-xl border border-border bg-white px-3 py-2.5 text-sm">{HOURS.map((h) => <option key={h} value={h}>{hourLabel(h)}</option>)}</select></label>
-                  <button type="button" disabled={busy === item.key || !assignDate} onClick={() => void call(item.key, '/api/admin/makeups', { method: 'POST', body: JSON.stringify({ studentId: item.studentId, sourceDate: item.date, sourceTime: item.time, date: assignDate, hour: assignHour }) }, 'Занятие назначено: оно появилось в расписании преподавателя.')} className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-50">Назначить</button>
+                  <label className="text-sm font-semibold">Время
+                    <select value={assignHour ?? ''} disabled={freeLoading || saving || !freeHours.length} onChange={(e) => setAssignHour(Number(e.target.value))} className="mt-1 block min-w-44 rounded-xl border border-border bg-white px-3 py-2.5 text-sm disabled:opacity-60">
+                      {freeLoading ? <option value="">Загрузка…</option> : freeHours.length ? freeHours.map((h) => <option key={h} value={h}>{hourLabel(h)}</option>) : <option value="">Нет свободного времени</option>}
+                    </select>
+                  </label>
+                  <button type="button" disabled={saving || freeLoading || !assignDate || assignHour === null} onClick={() => assignHour !== null && void call(item.key, '/api/admin/makeups', { method: 'POST', body: JSON.stringify({ studentId: item.studentId, sourceDate: item.date, sourceTime: item.time, date: assignDate, hour: assignHour }) }, 'Занятие назначено: оно появилось в расписании преподавателя.')} className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-50">{saving ? <span className="inline-flex items-center gap-2"><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Назначаем…</span> : 'Назначить'}</button>
                   <button type="button" onClick={() => setAssignKey('')} className="rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-600 ring-1 ring-border">Отмена</button>
+                  {freeError && <p className="basis-full text-xs font-semibold text-rose-600">{freeError}</p>}
+                  {!freeLoading && !freeError && assignDate && !freeHours.length && <p className="basis-full text-xs font-semibold text-amber-700">На эту дату нет свободного времени у преподавателя или ученика. Выберите другую дату.</p>}
                   <p className="basis-full text-xs text-muted">{item.unexcused ? 'Исходное занятие уже списано, отработка оплачиваться дополнительно не будет.' : 'Отработка засчитается как проведённое занятие, так как исходное не списывалось.'}</p>
                 </div>
               )}
