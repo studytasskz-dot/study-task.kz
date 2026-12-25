@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, ClipboardCheck, Radio } from 'lucide-react';
 
 export type ReportSlot = {
-  key: string; subjectId: string; studentName: string; studentClass: string; lessonId: string; date: string; time: string; endsAt: string; current: boolean; trial: boolean;
+  key: string; subjectId: string; studentName: string; studentClass: string; lessonId: string; date: string; time: string; endsAt: string; current: boolean; trial: boolean; makeup?: boolean;
   test: { id: string; title: string; state: 'completed' | 'pending' | 'missed'; score: number | null; total: number; percent: number | null } | null;
 };
 
@@ -182,7 +182,7 @@ export default function TeacherReportsTab({ onCount }: { onCount?: (n: number) =
                 <div className="min-w-0">
                   <p className="rpt-title flex flex-wrap items-center gap-2">
                     {s.studentName}
-                    {s.trial && <span className="rpt-pill trial">Пробный</span>}
+                    {s.trial && <span className="rpt-pill trial">Пробный</span>}{s.makeup && <span className="rpt-pill trial">Отработка</span>}
                     {s.current ? <span className="rpt-pill live"><Radio className="h-3 w-3" />Занятие идёт</span> : <span className="rpt-pill miss">Не заполнен</span>}
                   </p>
                   <p className="rpt-sub">{s.studentClass || 'Класс не указан'} · {dateRu(s.date)}, {s.time}–{String(Number(s.time.slice(0, 2)) + 1).padStart(2, '0')}:00{s.test ? ` · тест: ${s.test.state === 'completed' ? `${s.test.percent}%` : s.test.state === 'pending' ? 'идёт' : 'не сдан'}` : ''}</p>

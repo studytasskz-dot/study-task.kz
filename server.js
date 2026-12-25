@@ -1,3 +1,5 @@
+import { installEgressMeter, egressReport, startEgressLog } from './server/egress-meter.js';
+installEgressMeter(); /* до createClient: supabase-js берёт fetch при создании */
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -714,6 +716,7 @@ function requireCleanupAccess(req, res, next) {
   });
 }
 
+app.get('/api/admin/egress', requireAdmin, (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(egressReport(40)); });
 app.post('/api/admin/cleanup/unlock', requireAdmin, (req, res) => {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const cutoff = Date.now() - 15 * 60 * 1000;
@@ -3089,6 +3092,12 @@ async function collectReportSlots(teacherId, nowMs = Date.now()) {
     const hour = Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', hour: '2-digit', hourCycle: 'h23' }).format(start));
     candidates.push({ subjectId: trial.id, studentName: `${trial.firstName} ${trial.lastName}`.trim(), studentClass: trial.studentClass || '', lessonId: trial.id, date: astanaDateKeyOf(start), hour, start, trial: true });
   }
+  for (const mk of await readMakeups()) { // отработки: занятие, назначенное взамен отменённого
+    if (mk.teacherId !== teacherId || mk.status !== 'scheduled') continue;
+    const student = accounts.find((a) => a.id === mk.studentId && a.role === 'student' && a.status !== 'withdrawn');
+    if (!student) continue;
+    candidates.push({ subjectId: student.id, studentName: personName(student), studentClass: student.studentClass || '', lessonId: `mk:${mk.id}`, date: mk.date, hour: mk.hour, start: lessonStartAt(mk.date, mk.hour), trial: false, makeup: true });
+  }
   const slots = [];
   const cache = new Map();
   for (const c of candidates) {
@@ -3105,10 +3114,184 @@ async function collectReportSlots(teacherId, nowMs = Date.now()) {
       const total = test.questions.length;
       testInfo = { id: test.id, title: test.title, state: d.state === 'completed' ? 'completed' : d.state === 'expired' ? 'missed' : 'pending', score: test.score ?? null, total, percent: d.state === 'completed' && total ? Math.round(((test.score ?? 0) / total) * 100) : null };
     }
-    slots.push({ key: `${c.subjectId}|${c.lessonId}|${c.date}`, subjectId: c.subjectId, studentName: c.studentName, studentClass: c.studentClass, lessonId: c.lessonId, date: c.date, time, endsAt: end.toISOString(), current: nowMs < end.getTime(), trial: c.trial, test: testInfo });
+    slots.push({ key: `${c.subjectId}|${c.lessonId}|${c.date}`, subjectId: c.subjectId, studentName: c.studentName, studentClass: c.studentClass, lessonId: c.lessonId, date: c.date, time, endsAt: end.toISOString(), current: nowMs < end.getTime(), trial: c.trial, makeup: Boolean(c.makeup), test: testInfo });
   }
   return slots.sort((a, b) => `${b.date}T${b.time}`.localeCompare(`${a.date}T${a.time}`));
 }
+
+/* ───────── Отменённые занятия и отработки ─────────
+   Отмена = отметка «ученика не было» в отчёте преподавателя. Причины делятся на уважительные (counted: false, занятие не списывается)
+   и неуважительные (counted: true, занятие считается проведённым). Администратор видит все отмены, может сменить причину
+   и назначить отработку: разовое занятие на конкретную дату, которое у преподавателя выглядит как обычное, но с пометкой «Отработка».
+   Отработка оплачивается, только если исходное занятие было отменено по уважительной причине (иначе оно уже списано). */
+const MAKEUPS_KEY = 'makeup_lessons';
+async function readMakeups() {
+  if (!supabase) return readJsonFileOr(path.join(dataDir, 'makeup-lessons.json'), []);
+  const result = await supabase.from('app_settings').select('value').eq('key', MAKEUPS_KEY).maybeSingle();
+  if (result.error) throw new Error(`Не удалось загрузить отработки: ${result.error.message}`);
+  return result.data?.value ? JSON.parse(result.data.value) : [];
+}
+async function writeMakeups(list) {
+  if (supabase) {
+    const result = await supabase.from('app_settings').upsert({ key: MAKEUPS_KEY, value: JSON.stringify(list) });
+    if (result.error) throw new Error(`Не удалось сохранить отработку: ${result.error.message}`);
+    return;
+  }
+  await writeJsonAtomically(path.join(dataDir, 'makeup-lessons.json'), list);
+}
+async function finishMakeup(id, attended) {
+  const list = await readMakeups();
+  const index = list.findIndex((item) => item.id === id);
+  if (index < 0) return;
+  list[index] = { ...list[index], status: 'done', attended: Boolean(attended), doneAt: new Date().toISOString() };
+  await writeMakeups(list);
+}
+const makeupTitle = (mk) => `${mk.date} ${String(mk.hour).padStart(2, '0')}:00`;
+
+/* последняя отметка по каждой дате+времени (как в «Оплатах») */
+function latestByDateTime(history) {
+  const latest = new Map();
+  for (const entry of history) {
+    if (typeof entry.attendance !== 'boolean' || !entry.date || !entry.time) continue;
+    const key = `${entry.date}T${entry.time}`;
+    const known = latest.get(key);
+    if (!known || String(entry.createdAt || '') > String(known.createdAt || '')) latest.set(key, entry);
+  }
+  return latest;
+}
+
+const CANCELLED_LOOKBACK_DAYS = 90;
+const cancelledCache = { at: 0, value: null };
+async function collectCancelledLessons() {
+  if (cancelledCache.value && Date.now() - cancelledCache.at < 45000) return cancelledCache.value;
+  await refreshAccounts();
+  const makeups = (await readMakeups()).filter((item) => item.status !== 'cancelled');
+  const bySource = new Map(makeups.filter((item) => item.sourceDate).map((item) => [`${item.studentId}|${item.sourceDate}|${item.sourceTime}`, item]));
+  const since = astanaDateKeyOf(new Date(Date.now() - CANCELLED_LOOKBACK_DAYS * 86400000));
+  const items = [];
+  for (const student of accounts.filter((account) => account.role === 'student' && account.status !== 'withdrawn')) {
+    const teacher = accounts.find((account) => account.id === student.teacherId);
+    for (const entry of latestByDateTime(await readStudentLessonHistory(student.id)).values()) {
+      if (entry.attendance !== false || entry.date < since) continue;
+      const mk = bySource.get(`${student.id}|${entry.date}|${entry.time}`) || null;
+      const unexcused = entry.counted === true;
+      items.push({
+        key: `${student.id}|${entry.date}|${entry.time}`, studentId: student.id, studentName: personName(student), studentClass: student.studentClass || '',
+        teacherId: student.teacherId || '', teacherName: personName(teacher), date: entry.date, time: entry.time, reason: entry.attendanceReason || '',
+        unexcused, onVacation: Boolean(student.vacation) || isOnVacation(student),
+        makeup: mk ? { id: mk.id, date: mk.date, hour: mk.hour, status: mk.status, attended: mk.attended ?? null } : null,
+        urgent: unexcused && !mk,
+      });
+    }
+  }
+  items.sort((a, b) => Number(b.urgent) - Number(a.urgent) || `${b.date}T${b.time}`.localeCompare(`${a.date}T${a.time}`));
+  cancelledCache.value = { items, urgent: items.filter((item) => item.urgent).length };
+  cancelledCache.at = Date.now();
+  return cancelledCache.value;
+}
+
+app.get('/api/admin/cancelled-lessons', requireAdmin, async (req, res) => {
+  try {
+    if (req.query.fresh) cancelledCache.at = 0;
+    const data = await collectCancelledLessons();
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ ...data, reasons: REPORT_ABSENCE_REASONS.map((r) => ({ label: r.label, unexcused: r.counted })) });
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось загрузить отменённые занятия.' }); }
+});
+
+app.put('/api/admin/cancelled-lessons/reason', requireAdmin, async (req, res) => {
+  const { studentId, date, time, reason } = req.body || {};
+  const found = REPORT_ABSENCE_REASONS.find((r) => r.label === reason);
+  if (!found) return res.status(400).json({ error: 'Выберите причину из списка.' });
+  try {
+    await refreshAccounts();
+    const student = accounts.find((account) => account.id === studentId && account.role === 'student');
+    if (!student) return res.status(404).json({ error: 'Ученик не найден.' });
+    const history = await readStudentLessonHistory(student.id);
+    const entry = latestByDateTime(history).get(`${date}T${time}`);
+    if (!entry || entry.attendance !== false) return res.status(404).json({ error: 'Отмена этого занятия не найдена.' });
+    const next = history.map((item) => item.id === entry.id ? { ...item, attendanceReason: found.label, counted: found.counted, reasonChangedAt: new Date().toISOString() } : item);
+    await writeStudentLessonHistory(student.id, next);
+    cancelledCache.at = 0;
+    await recordAdminAuditSafely(req.adminSession.sub, 'Изменена причина отмены занятия', `${personName(student)}, ${date} ${time}: ${found.counted ? 'неуважительная' : 'уважительная'} — ${found.label}`);
+    res.json({ ok: true });
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось изменить причину.' }); }
+});
+
+app.get('/api/admin/makeups', requireAdmin, async (_req, res) => {
+  try {
+    await refreshAccounts();
+    const list = (await readMakeups()).filter((item) => item.status === 'scheduled').map((item) => {
+      const student = accounts.find((account) => account.id === item.studentId);
+      return { ...item, studentName: personName(student), studentClass: student?.studentClass || '', day: weekdayOfDateKey(item.date), endsAt: new Date(lessonStartAt(item.date, item.hour).getTime() + LESSON_MINUTES * 60000).toISOString() };
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(list);
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось загрузить отработки.' }); }
+});
+
+app.post('/api/admin/makeups', requireAdmin, async (req, res) => {
+  const { studentId, sourceDate, sourceTime, date, hour } = req.body || {};
+  try {
+    await refreshAccounts();
+    const student = accounts.find((account) => account.id === studentId && account.role === 'student' && account.status !== 'withdrawn');
+    if (!student) return res.status(404).json({ error: 'Ученик не найден.' });
+    const teacher = accounts.find((account) => account.id === student.teacherId && account.role === 'teacher');
+    if (!teacher) return res.status(400).json({ error: 'У ученика не назначен преподаватель.' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || !Number.isInteger(hour) || hour < 8 || hour > 21) return res.status(400).json({ error: 'Укажите дату и час занятия (с 08:00 до 21:00).' });
+    const source = latestByDateTime(await readStudentLessonHistory(student.id)).get(`${sourceDate}T${sourceTime}`);
+    if (!source || source.attendance !== false) return res.status(404).json({ error: 'Отменённое занятие не найдено.' });
+    const start = lessonStartAt(date, hour);
+    if (!Number.isFinite(start.getTime())) return res.status(400).json({ error: 'Некорректная дата.' });
+    if (start.getTime() + LESSON_MINUTES * 60000 <= Date.now()) return res.status(400).json({ error: 'Это время уже прошло. Выберите будущую дату.' });
+    if (onVacationAt(student, start.getTime())) return res.status(409).json({ error: 'В это время ученик на каникулах.' });
+    const list = await readMakeups();
+    if (list.some((item) => item.studentId === student.id && item.sourceDate === sourceDate && item.sourceTime === sourceTime && item.status !== 'cancelled')) return res.status(409).json({ error: 'Для этого занятия отработка уже назначена.' });
+    const day = weekdayOfDateKey(date);
+    const schedule = await readWeeklyScheduleData();
+    if ((schedule.lessons || []).some((lesson) => lesson.day === day && lesson.hour === hour && (lesson.teacherId === teacher.id || lesson.studentId === student.id))) return res.status(409).json({ error: 'В это время у преподавателя или ученика уже есть занятие по расписанию.' });
+    if (list.some((item) => item.status === 'scheduled' && item.date === date && item.hour === hour && (item.teacherId === teacher.id || item.studentId === student.id))) return res.status(409).json({ error: 'В это время уже назначена другая отработка.' });
+    for (const trial of await readTrialLessons()) {
+      if (!isActiveTrial(trial)) continue;
+      const at = new Date(getTrialScheduledAt(trial));
+      if (trial.teacherId === teacher.id && astanaDateKeyOf(at) === date && Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', hour: '2-digit', hourCycle: 'h23' }).format(at)) === hour) return res.status(409).json({ error: 'В это время у преподавателя пробный урок.' });
+    }
+    const mk = { id: crypto.randomUUID(), studentId: student.id, teacherId: teacher.id, date, hour, sourceDate, sourceTime, status: 'scheduled', createdAt: new Date().toISOString(), createdBy: req.adminSession.sub };
+    await writeMakeups([...list, mk]);
+    cancelledCache.at = 0;
+    await recordAdminAuditSafely(req.adminSession.sub, 'Назначена отработка', `${personName(student)}: ${makeupTitle(mk)} вместо ${sourceDate} ${sourceTime}`);
+    res.status(201).json(mk);
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось назначить занятие.' }); }
+});
+
+app.delete('/api/admin/makeups/:id', requireAdmin, async (req, res) => {
+  try {
+    const list = await readMakeups();
+    const index = list.findIndex((item) => item.id === req.params.id);
+    if (index < 0) return res.status(404).json({ error: 'Отработка не найдена.' });
+    if (list[index].status !== 'scheduled') return res.status(409).json({ error: 'Эта отработка уже проведена или отменена.' });
+    list[index] = { ...list[index], status: 'cancelled', cancelledAt: new Date().toISOString() };
+    await writeMakeups(list);
+    cancelledCache.at = 0;
+    await recordAdminAuditSafely(req.adminSession.sub, 'Отменена отработка', makeupTitle(list[index]));
+    res.json({ ok: true });
+  } catch (error) { console.error(error); res.status(500).json({ error: 'Не удалось отменить назначение.' }); }
+});
+
+/* Проведённые отработки, которые идут в оплату (исходное занятие отменено по уважительной причине). */
+app.get('/api/admin/payment-makeups', requireAdmin, async (_req, res) => {
+  try {
+    await refreshAccounts();
+    const out = {};
+    for (const mk of (await readMakeups()).filter((item) => item.status === 'done' && item.attended)) {
+      const history = await readStudentLessonHistory(mk.studentId);
+      const source = latestByDateTime(history).get(`${mk.sourceDate}T${mk.sourceTime}`);
+      if (source && source.counted === true) continue; // неуважительная отмена: исходное занятие уже списано
+      (out[mk.studentId] ||= []).push({ date: mk.date, time: `${String(mk.hour).padStart(2, '0')}:00` });
+    }
+    res.json(out);
+  } catch (error) { res.status(500).json({ error: error.message || 'Не удалось загрузить отработки.' }); }
+});
 
 app.get('/api/teacher/reports', async (req, res) => {
   await refreshAccounts();
@@ -3163,6 +3346,8 @@ app.post('/api/teacher/reports', async (req, res) => {
     await writeStudentLessonHistory(slot.subjectId, nextHistory);
     if (entry.nextHomework) void notifier.notifyHomework(slot.subjectId, entry).catch(() => {});
     if (slot.trial) await saveTrialAttendance(slot.subjectId, b.attendance, personName(user.account), entry.attendanceReason);
+    if (slot.makeup) { try { await finishMakeup(String(slot.lessonId).slice(3), b.attendance); } catch (error) { console.warn('makeup finish:', error.message); } }
+    cancelledCache.at = 0;
     return res.status(201).json({ entry });
   } catch (error) { console.error(error); return res.status(500).json({ error: 'Не удалось сохранить отчёт.' }); }
 });
@@ -3366,6 +3551,16 @@ app.get('/api/auth/portal', async (req, res) => {
         title: `Пробный урок · ${lesson.firstName} ${lesson.lastName}`,
         student: { id: lesson.id, role: 'student', firstName: lesson.firstName, lastName: lesson.lastName, studentClass: lesson.studentClass },
       })));
+    }
+    if (current.role === 'teacher') {
+      const todayKey = astanaDateKeyOf(new Date());
+      for (const mk of await readMakeups()) {
+        if (mk.teacherId !== current.id || mk.status !== 'scheduled' || mk.date < todayKey) continue;
+        const student = relatedAccounts.find((item) => item.id === mk.studentId);
+        if (!student) continue;
+        const start = lessonStartAt(mk.date, mk.hour);
+        lessons.push({ id: `mk:${mk.id}`, makeup: true, studentId: student.id, teacherId: current.id, day: weekdayOfDateKey(mk.date), hour: mk.hour, date: mk.date, title: 'Отработка', scheduledAt: start.toISOString(), lessonLink: student.lessonLink || '', lessonDescription: student.lessonDescription || '', student: teacherStudentSummary(student) });
+      }
     }
     let recordedLessonIds = [];
     if (current.role === 'teacher') {
@@ -3602,6 +3797,7 @@ const adminAccount = (account) => account.role === 'student' || account.role ===
 const loginConfig = resolveLoginConfig();
 
 async function start() {
+  startEgressLog();
   await initializeAuth();
   try { await identity.load(); await identity.ensureAll(); } catch (error) { console.warn('STID init failed:', error.message); }
   void crm.init();

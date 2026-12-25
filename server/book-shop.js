@@ -50,7 +50,11 @@ export function createBookShop({ getShop, getBook, save, say, tgCall, tgUpload, 
     const P = prodOf(book); const meta = getShop()[P.meta];
     if (meta && storage) { try { const buffer = await storage.read(meta); if (buffer?.length) return { buffer, sig: `u:${meta.at}:${meta.size}`, source: 'uploaded', meta }; } catch (error) { console.warn('book pdf storage:', error.message); } }
     const st = await fs.stat(pathOf(P));
-    return { buffer: null, sig: `d:${st.size}:${Math.round(st.mtimeMs)}`, source: 'default', meta: { name: path.basename(pathOf(P)), size: st.size, at: new Date(st.mtimeMs).toISOString() } };
+    /* Подпись по содержимому, а не по дате файла: при каждом деплое Render дата файла новая, и кэш Telegram (file_id) сбрасывался бы, а PDF на 20+ МБ загружался в Telegram заново. */
+    const memo = (loadPdf.memo ||= new Map()); const mk = `${pathOf(P)}:${st.size}:${Math.round(st.mtimeMs)}`;
+    let digest = memo.get(mk);
+    if (!digest) { digest = crypto.createHash('sha1').update(await fs.readFile(pathOf(P))).digest('hex').slice(0, 16); memo.set(mk, digest); }
+    return { buffer: null, sig: `d:${st.size}:${digest}`, source: 'default', meta: { name: path.basename(pathOf(P)), size: st.size, at: new Date(st.mtimeMs).toISOString() } };
   }
   async function sendPdf(tgId, caption, book = 'lit') {
     const P = prodOf(book); const shop = getShop(); const file = await loadPdf(P.id);

@@ -119,6 +119,7 @@ export default function AdminPayments({ students, lessons, history = [], teacher
   const [saving, setSaving] = useState(false);
   const [tick, setTick] = useState(0);
   const [adjust, setAdjust] = useState<Record<string, number>>({});
+  const [makeups, setMakeups] = useState<Record<string, { date: string; time: string }[]>>({}); // проведённые отработки, которые идут в оплату
   const [cancels, setCancels] = useState<Record<string, { date: string; time: string; reason: string }[]>>({});
   const [editHeld, setEditHeld] = useState<{ id: string; value: string; auto: number } | null>(null);
   /* прогноз показываем, когда пришли все три ответа сервера; пока ждём, рисуем круговую шкалу (только при первой загрузке) */
@@ -150,6 +151,11 @@ export default function AdminPayments({ students, lessons, history = [], teacher
       const result = await readJson(response);
       if (response.ok && result && typeof result === 'object') setCancels(result as Record<string, { date: string; time: string; reason: string }[]>);
     } catch { /* без учёта отмен расчёт идёт по расписанию */ }
+    try {
+      const response = await fetch('/api/admin/payment-makeups', { credentials: 'same-origin' });
+      const result = await readJson(response);
+      if (response.ok && result && typeof result === 'object') setMakeups(result as Record<string, { date: string; time: string }[]>);
+    } catch { /* без отработок расчёт идёт по расписанию */ }
     markStep(); firstLoad.current = false;
   };
   const saveHeld = async (studentId: string, auto: number, wanted: string) => {
@@ -198,7 +204,9 @@ export default function AdminPayments({ students, lessons, history = [], teacher
         return entry.date < now.today || hour + 1 <= now.hour;
       }).length : 0;
       const vac = (student.vacations || []).map((item) => ({ from: localMs(item.from) as number, to: localMs(item.to) }));
-      const auto = list.length ? Math.max(0, countHeld(spans, list[0].paidAt, now.today, now.hour, vac) - cancelled) : 0;
+      /* проведённые отработки (исходное занятие отменено по уважительной причине) идут в оплату как обычные занятия */
+      const extra = list.length ? (makeups[student.id] || []).filter((entry) => entry.date >= list[0].paidAt && entry.date <= now.today && (entry.date < now.today || Number(entry.time.slice(0, 2)) + 1 <= now.hour)).length : 0;
+      const auto = list.length ? Math.max(0, countHeld(spans, list[0].paidAt, now.today, now.hour, vac) - cancelled + extra) : 0;
       const delta = adjust[student.id] || 0;
       const held = list.length ? Math.max(0, auto + delta) : 0;
       const remaining = paid - held;
@@ -258,7 +266,7 @@ export default function AdminPayments({ students, lessons, history = [], teacher
       monthLabel: `${MONTHS[monthDate.getUTCMonth()]} ${monthDate.getUTCFullYear()}`,
       due: rows.filter((row) => row.level === 'over' || row.level === 'soon').length,
     };
-  }, [students, lessons, history, payments, teachersCount, tick, adjust, cancels]);
+  }, [students, lessons, history, payments, teachersCount, tick, adjust, cancels, makeups]);
 
   const studentName = (id: string) => { const student = students.find((item) => item.id === id); return student ? `${student.firstName} ${student.lastName}` : 'Ученик удалён или выбыл'; };
   const sortedStudents = useMemo(() => [...students].sort((a, b) => `${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`, 'ru')), [students]);
