@@ -1392,7 +1392,7 @@ export default function StudyTaskBoard({ shareToken, guestName, embedded, restri
       </div>
 
       <div className={`${isFs ? "hidden" : "flex"} flex-wrap items-center gap-1.5 rounded-2xl border border-border bg-white p-2 shadow-sm`} role="tablist" aria-label="Страницы доски">
-        {lite && <a href="/teacher" className="mr-1 inline-flex h-9 items-center rounded-lg border border-border px-3 text-xs font-bold text-primary hover:bg-primary-light" title="Вернуться в кабинет преподавателя">← В кабинет</a>}
+        {lite && window.location.protocol !== 'file:' && <a href="/teacher" className="mr-1 inline-flex h-9 items-center rounded-lg border border-border px-3 text-xs font-bold text-primary hover:bg-primary-light" title="Вернуться в кабинет преподавателя">← В кабинет</a>}
         {pagesRef.current.map((_, i) => (
           <button key={i} type="button" role="tab" aria-selected={i === curRef.current} onClick={() => gotoPage(i)}
             className={`h-9 min-w-9 rounded-lg px-3 text-sm font-bold transition ${i === curRef.current ? 'bg-primary text-white shadow-sm' : 'border border-border bg-white text-muted hover:bg-primary-light'}`}>{i + 1}</button>

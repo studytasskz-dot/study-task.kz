@@ -596,7 +596,7 @@ export function UserPortalPage({ expectedRole, embedded }: { expectedRole: 'stud
           </> : <p className="rounded-xl border border-dashed border-border py-10 text-center text-sm text-muted">Расписание пока не заполнено.</p>}</section>}
           {expectedRole === 'teacher' && teacherTab === 'board' && <>
             <StudyTaskBoard />
-            <a href="/board-lite" className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm transition hover:border-primary hover:bg-primary-light">
+            <a href="/board-lite" target="_blank" rel="noopener" className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm transition hover:border-primary hover:bg-primary-light">
               <span><strong className="block font-display text-base text-primary">Study Task board Lite</strong><span className="text-xs text-muted">Облегчённая доска без кабинета и общего доступа: плавнее на слабых ноутбуках и при показе экрана</span></span>
               <span className="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white">Открыть Lite</span>
             </a>
