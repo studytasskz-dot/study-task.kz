@@ -1,0 +1,44 @@
+{
+  "name": "study-task",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "build": "vite build",
+    "start": "node server.js --production",
+    "preview": "node server.js --production",
+    "clean": "node scripts/clean.mjs",
+    "migrate:homework": "node scripts/migrate-homework-attachments.mjs",
+    "lint": "tsc --noEmit && node --check server.js && node --check server/homework-files.js && node --check server/student-progress.js && node --check server/routes/homework.js && node --check server/telegram-identity.js && node --check server/school-sprint.js && node --check server/board-rooms.js && node --check server/student-subjects.js && node --check server/crm/index.js && node --check server/crm/core.js && node --check server/crm/channels.js && node --check server/crm/kv.js && node --check server/crm/util.js && node --check server/book-bot.js && node --check server/book-tests.js && node --check server/book-shop.js && node --check scripts/gen-book-topics-4-5.mjs && node --check public/school-sprint/game.js && node --check public/school-sprint/core.js && node --check scripts/clean.mjs && node --check scripts/migrate-homework-attachments.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "@supabase/supabase-js": "^2.117.3",
+    "@tailwindcss/vite": "^4.1.14",
+    "@vitejs/plugin-react": "^5.0.4",
+    "compression": "^1.8.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "@types/three": "^0.170.0"
+  }
+}

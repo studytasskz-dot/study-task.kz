@@ -1,0 +1,533 @@
+{
+ "topic": 7,
+ "title": "Последовательности и анализ данных в таблицах",
+ "questions": [
+  {
+   "id": "t7-001",
+   "kind": "Закономерность",
+   "text": "Цифры 1, 2, 3, 4, 5, 6 выписывают подряд по кругу: 123456123456… Какая цифра стоит на 88-м месте?",
+   "answer": "4",
+   "wrong": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "why": "Период 6. 88 = 6 · 14 + 4. Остаток 4 показывает номер цифры в периоде (остаток 0 означает 6): цифра 4."
+  },
+  {
+   "id": "t7-002",
+   "kind": "Формула n-го члена",
+   "text": "n-й член последовательности задан формулой aₙ = n² + 1. Найдите a₁₀.",
+   "answer": "101",
+   "wrong": [
+    "121",
+    "100",
+    "21",
+    "10"
+   ],
+   "why": "10² + 1 = 101."
+  },
+  {
+   "id": "t7-003",
+   "kind": "Закономерность",
+   "text": "Найдите следующее число: 3, 6, 11, 18, …",
+   "answer": "27",
+   "wrong": [
+    "29",
+    "25",
+    "22",
+    "28"
+   ],
+   "why": "Числа имеют вид n² + 2. Пятое: 25 + 2 = 27."
+  },
+  {
+   "id": "t7-004",
+   "kind": "Фигуры из спичек",
+   "text": "Из спичек выкладывают ряд треугольников: 1 треугольник — 3 спички, 2 — 5 спичек, 3 — 7 спичек. Сколько спичек нужно для 15 треугольников?",
+   "answer": "31",
+   "wrong": [
+    "45",
+    "30",
+    "32",
+    "20"
+   ],
+   "why": "Каждый следующий треугольник добавляет 2 спички: 2n + 1 = 31."
+  },
+  {
+   "id": "t7-005",
+   "kind": "Закономерность",
+   "text": "Ряд строят так: к числу прибавляют 3, результат умножают на 3, снова прибавляют 3, снова умножают на 3 и так далее: 2, 5, 15, 18, … Найдите 8-е число.",
+   "answer": "174",
+   "wrong": [
+    "177",
+    "513",
+    "173",
+    "175"
+   ],
+   "why": "Продолжая ряд: 2, 5, 15, 18, 54, 57, 171, 174."
+  },
+  {
+   "id": "t7-006",
+   "kind": "Формула n-го члена",
+   "text": "n-й член последовательности задан формулой aₙ = 4n − 3. Сколько членов последовательности меньше 80?",
+   "answer": "20",
+   "wrong": [
+    "21",
+    "19",
+    "22",
+    "77"
+   ],
+   "why": "Решаем 4n − 3 < 80. Подходят n = 1…20, то есть 20 членов."
+  },
+  {
+   "id": "t7-007",
+   "kind": "Закономерность",
+   "text": "Найдите число вместо «?»: 1, 3, 9, ?, 81",
+   "answer": "27",
+   "wrong": [
+    "28",
+    "26",
+    "12",
+    "72"
+   ],
+   "why": "Каждое число в 3 раза больше предыдущего: 9 · 3 = 27."
+  },
+  {
+   "id": "t7-008",
+   "kind": "Арифметическая прогрессия",
+   "text": "Саженец высотой 22 см вырастает на 6 см каждый месяц. Какой будет высота через 9 месяцев?",
+   "answer": "76",
+   "wrong": [
+    "70",
+    "54",
+    "198",
+    "252"
+   ],
+   "why": "22 + 6 · 9 = 76 см."
+  },
+  {
+   "id": "t7-009",
+   "kind": "Арифметическая прогрессия",
+   "text": "Каким по счёту членом последовательности 6, 12, 18, … является число 114?",
+   "answer": "19",
+   "wrong": [
+    "20",
+    "18",
+    "21",
+    "17"
+   ],
+   "why": "(114 − 6) : 6 + 1 = 19."
+  },
+  {
+   "id": "t7-010",
+   "kind": "Геометрическая прогрессия",
+   "text": "В первый день на счёт положили 1 тг, а каждый следующий день клали вдвое больше, чем в предыдущий (1, 2, 4, 8, …). В какой день впервые положат больше 1000 тг?",
+   "answer": "11",
+   "wrong": [
+    "10",
+    "12",
+    "500",
+    "100"
+   ],
+   "why": "В n-й день кладут 2^(n−1). 2^9 = 512 (10-й день), 2^10 = 1024 (11-й день). Больше 1000 впервые в 11-й день."
+  },
+  {
+   "id": "t7-011",
+   "kind": "Закономерность",
+   "text": "Какое число лишнее в ряду: 14, 17, 20, 24, 26, 29? (Остальные идут с шагом 3.)",
+   "answer": "24",
+   "wrong": [
+    "14",
+    "20",
+    "26",
+    "29"
+   ],
+   "why": "Ряд с шагом 3 должен содержать 23, а не 24."
+  },
+  {
+   "id": "t7-012",
+   "kind": "Сумма последовательности",
+   "text": "Найдите сумму первых 6 членов последовательности 5, 10, 15, …",
+   "answer": "105",
+   "wrong": [
+    "100",
+    "110",
+    "210",
+    "60"
+   ],
+   "why": "Последний член 30. Сумма (5 + 30) · 6 : 2 = 105."
+  },
+  {
+   "id": "t7-013",
+   "kind": "Закономерность",
+   "text": "Каждое число последовательности, начиная с третьего, равно сумме двух предыдущих: 3, 3, 6, 9, 15, 24, … Найдите 8-й член.",
+   "answer": "63",
+   "wrong": [
+    "48",
+    "40",
+    "32",
+    "360"
+   ],
+   "why": "Продолжаем: 7-й член 39, 8-й 63."
+  },
+  {
+   "id": "t7-014",
+   "kind": "Арифметическая прогрессия",
+   "text": "В первый день Айдар прочитал 13 стр., а каждый следующий день читал на 5 стр. больше, чем накануне. Сколько страниц он прочитал в 15-й день?",
+   "answer": "83",
+   "wrong": [
+    "88",
+    "18",
+    "195",
+    "252"
+   ],
+   "why": "13 + 14 · 5 = 83."
+  },
+  {
+   "id": "t7-015",
+   "kind": "Арифметическая прогрессия",
+   "text": "В первый день товар стоил 830 тг, и каждый следующий день его цена падает на 20 тг. Сколько тенге будет стоить товар в 6-й день?",
+   "answer": "730",
+   "wrong": [
+    "710",
+    "810",
+    "930",
+    "750"
+   ],
+   "why": "830 − 5 · 20 = 730."
+  },
+  {
+   "id": "t7-016",
+   "kind": "Таблица",
+   "text": "В таблице показано, сколько задач решили две команды в каждом туре. Сколько всего задач решили обе команды вместе?",
+   "answer": "189",
+   "wrong": [
+    "104",
+    "85",
+    "193",
+    "95"
+   ],
+   "why": "Команда А: 104, команда Б: 85. Вместе 189.",
+   "figure": "<svg viewBox='0 0 380 130' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Тур</text><rect x='82' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>I</text><rect x='154' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>II</text><rect x='226' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>III</text><rect x='298' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>IV</text><rect x='10' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Команда А</text><rect x='82' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>23</text><rect x='154' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>12</text><rect x='226' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>40</text><rect x='298' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>29</text><rect x='10' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='110' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Команда Б</text><rect x='82' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>30</text><rect x='154' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>12</text><rect x='226' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>20</text><rect x='298' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>23</text></svg>"
+  },
+  {
+   "id": "t7-017",
+   "kind": "Таблица",
+   "text": "В таблице показано, сколько задач решили две команды в каждом туре. Сколько всего задач решила команда Б?",
+   "answer": "104",
+   "wrong": [
+    "79",
+    "183",
+    "109",
+    "34"
+   ],
+   "why": "25 + 12 + 33 + 34 = 104.",
+   "figure": "<svg viewBox='0 0 380 130' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Тур</text><rect x='82' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>I</text><rect x='154' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>II</text><rect x='226' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>III</text><rect x='298' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>IV</text><rect x='10' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Команда А</text><rect x='82' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>10</text><rect x='154' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>14</text><rect x='226' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>23</text><rect x='298' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>32</text><rect x='10' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='110' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Команда Б</text><rect x='82' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>25</text><rect x='154' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>12</text><rect x='226' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>33</text><rect x='298' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>34</text></svg>"
+  },
+  {
+   "id": "t7-018",
+   "kind": "Геометрическая прогрессия",
+   "text": "Дана последовательность 2, 4, 8, … где каждый следующий член в 2 раза больше предыдущего. Найдите 6-й член.",
+   "answer": "64",
+   "wrong": [
+    "12",
+    "24",
+    "128",
+    "72"
+   ],
+   "why": "2 · 2^5 = 64."
+  },
+  {
+   "id": "t7-019",
+   "kind": "Таблица",
+   "text": "В таблице указано число посетителей кафе по дням. На сколько в Пт посетителей было больше, чем в Вт?",
+   "answer": "9",
+   "wrong": [
+    "10",
+    "135",
+    "72",
+    "8"
+   ],
+   "why": "72 − 63 = 9.",
+   "figure": "<svg viewBox='0 0 380 100' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>День</text><rect x='70' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пн</text><rect x='130' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Вт</text><rect x='190' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Ср</text><rect x='250' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Чт</text><rect x='310' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пт</text><rect x='10' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Человек</text><rect x='70' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>16</text><rect x='130' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>63</text><rect x='190' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>26</text><rect x='250' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>14</text><rect x='310' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>72</text></svg>"
+  },
+  {
+   "id": "t7-020",
+   "kind": "Таблица",
+   "text": "В таблице показан суточный сбор молока на ферме (л). В какой день рост по сравнению с предыдущим днём был наибольшим?",
+   "answer": "Ср",
+   "wrong": [
+    "Пн",
+    "Вт",
+    "Чт",
+    "Пт"
+   ],
+   "why": "Приросты: 27, 32, 9, −11. Наибольший 32 в Ср.",
+   "figure": "<svg viewBox='0 0 380 100' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>День</text><rect x='70' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пн</text><rect x='130' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Вт</text><rect x='190' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Ср</text><rect x='250' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Чт</text><rect x='310' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пт</text><rect x='10' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Литров</text><rect x='70' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>21</text><rect x='130' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>48</text><rect x='190' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>80</text><rect x='250' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>89</text><rect x='310' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>78</text></svg>"
+  },
+  {
+   "id": "t7-021",
+   "kind": "Арифметическая прогрессия",
+   "text": "Дана последовательность 14, 22, 30, 38, … Найдите её 15-й член.",
+   "answer": "126",
+   "wrong": [
+    "134",
+    "120",
+    "118",
+    "210"
+   ],
+   "why": "Шаг 8. 15-й член: 14 + 14 · 8 = 126."
+  },
+  {
+   "id": "t7-022",
+   "kind": "Фигуры из точек",
+   "text": "Фигуры составлены из кружков: первая — 1 кружок, вторая — 4, третья — 9, четвёртая — 16. Сколько кружков в 9-й фигуре?",
+   "answer": "81",
+   "wrong": [
+    "18",
+    "45",
+    "82",
+    "64"
+   ],
+   "why": "Это квадраты чисел: 9² = 81."
+  },
+  {
+   "id": "t7-023",
+   "kind": "Закономерность",
+   "text": "Буквы слова «КОТ» выписаны подряд много раз: КОТКОТКОТ… Какая буква стоит на 69-м месте?",
+   "answer": "Т",
+   "wrong": [
+    "К",
+    "О",
+    "А",
+    "Е"
+   ],
+   "why": "Слово повторяется каждые 3 букв. 69 : 3 даёт остаток 0, значит это последняя буква слова: Т."
+  },
+  {
+   "id": "t7-024",
+   "kind": "Арифметическая прогрессия",
+   "text": "Мест в первом ряду зала: 20, в каждом следующем ряду на 3 больше. Сколько мест в 18-м ряду?",
+   "answer": "71",
+   "wrong": [
+    "74",
+    "360",
+    "68",
+    "77"
+   ],
+   "why": "20 + 3 · 17 = 71."
+  },
+  {
+   "id": "t7-025",
+   "kind": "Таблица",
+   "text": "В таблице показано, сколько билетов продали в кассе по дням. В какой день продали больше всего?",
+   "answer": "Чт",
+   "wrong": [
+    "Пн",
+    "Вт",
+    "Ср",
+    "Пт"
+   ],
+   "why": "Наибольшее число 83, это Чт.",
+   "figure": "<svg viewBox='0 0 380 100' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>День</text><rect x='70' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пн</text><rect x='130' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Вт</text><rect x='190' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Ср</text><rect x='250' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Чт</text><rect x='310' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пт</text><rect x='10' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Билетов</text><rect x='70' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>80</text><rect x='130' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>12</text><rect x='190' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>47</text><rect x='250' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>83</text><rect x='310' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>53</text></svg>"
+  },
+  {
+   "id": "t7-026",
+   "kind": "Закономерность",
+   "text": "Найдите число вместо «?»: 3, 6, 9, ?, 15",
+   "answer": "12",
+   "wrong": [
+    "13",
+    "14",
+    "6",
+    "18"
+   ],
+   "why": "Шаг 3: 9 + 3 = 12."
+  },
+  {
+   "id": "t7-027",
+   "kind": "Геометрическая прогрессия",
+   "text": "Лист бумаги складывают пополам, затем полученное снова пополам и так 8 раз. Сколько слоёв бумаги получится?",
+   "answer": "256",
+   "wrong": [
+    "16",
+    "64",
+    "255",
+    "512"
+   ],
+   "why": "После каждого сгиба слоёв вдвое больше: 2^8 = 256."
+  },
+  {
+   "id": "t7-028",
+   "kind": "Сумма последовательности",
+   "text": "Сколько всего чисел в записи 3, 6, 9, …, 84?",
+   "answer": "28",
+   "wrong": [
+    "27",
+    "29",
+    "84",
+    "31"
+   ],
+   "why": "Числа 3 · 1, 3 · 2, …, 3 · 28. Их 28."
+  },
+  {
+   "id": "t7-029",
+   "kind": "Сумма последовательности",
+   "text": "Найдите сумму всех чётных чисел от 2 до 100.",
+   "answer": "2550",
+   "wrong": [
+    "2500",
+    "1275",
+    "2600",
+    "5000"
+   ],
+   "why": "Это 2 · (1 + 2 + … + 50) = 2 · 1275 = 2550."
+  },
+  {
+   "id": "t7-030",
+   "kind": "Фигуры из спичек",
+   "text": "Из спичек выкладывают ряд квадратов, соединённых сторонами: 1 квадрат — 4 спички, 2 квадрата — 7 спичек, 3 квадрата — 10 спичек. Сколько спичек нужно для 16 квадратов?",
+   "answer": "49",
+   "wrong": [
+    "64",
+    "48",
+    "50",
+    "56"
+   ],
+   "why": "Каждый новый квадрат добавляет 3 спички: 3n + 1. Для 16: 49."
+  },
+  {
+   "id": "t7-031",
+   "kind": "Закономерность",
+   "text": "Найдите следующее число: 8, 14, 26, 44, …",
+   "answer": "68",
+   "wrong": [
+    "62",
+    "56",
+    "74",
+    "50"
+   ],
+   "why": "Разности 6, 12, 18, значит следующая 24: 44 + 24 = 68."
+  },
+  {
+   "id": "t7-032",
+   "kind": "Таблица",
+   "text": "В таблице показано, сколько билетов продали в кассе по дням. Сколько всего билетов продано за эти 5 дней?",
+   "answer": "215",
+   "wrong": [
+    "225",
+    "430",
+    "199",
+    "43"
+   ],
+   "why": "16 + 30 + 86 + 21 + 62 = 215.",
+   "figure": "<svg viewBox='0 0 380 100' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>День</text><rect x='70' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пн</text><rect x='130' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Вт</text><rect x='190' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Ср</text><rect x='250' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Чт</text><rect x='310' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пт</text><rect x='10' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Билетов</text><rect x='70' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>16</text><rect x='130' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>30</text><rect x='190' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>86</text><rect x='250' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>21</text><rect x='310' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>62</text></svg>"
+  },
+  {
+   "id": "t7-033",
+   "kind": "Сумма последовательности",
+   "text": "В кинотеатре 12 рядов. Мест в первом ряду: 12, в каждом следующем на 3 больше. Сколько мест во всём зале?",
+   "answer": "342",
+   "wrong": [
+    "144",
+    "330",
+    "45",
+    "354"
+   ],
+   "why": "Последний ряд 45 мест. Сумма (12 + 45) · 12 : 2 = 342."
+  },
+  {
+   "id": "t7-034",
+   "kind": "Арифметическая прогрессия",
+   "text": "Сколько членов в последовательности 5, 7, 9, …, 49?",
+   "answer": "23",
+   "wrong": [
+    "22",
+    "24",
+    "24,5",
+    "44"
+   ],
+   "why": "Шаг 2. Номер последнего: (49 − 5) : 2 + 1 = 23."
+  },
+  {
+   "id": "t7-035",
+   "kind": "Закономерность",
+   "text": "Найдите следующее число: 4, 6, 9, 13, 18, …",
+   "answer": "24",
+   "wrong": [
+    "23",
+    "25",
+    "26",
+    "22"
+   ],
+   "why": "Разности 2, 3, 4, 5, значит следующая 6: 18 + 6 = 24."
+  },
+  {
+   "id": "t7-036",
+   "kind": "Таблица",
+   "text": "В таблице указан доход двух магазинов за месяц (тыс. тг). В каком месяце разница дохода между ними была наибольшей?",
+   "answer": "Апр",
+   "wrong": [
+    "Янв",
+    "Фев",
+    "Март",
+    "Май"
+   ],
+   "why": "Разницы: 21, 12, 0, 24. Наибольшая 24 в месяце Апр.",
+   "figure": "<svg viewBox='0 0 380 130' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Месяц</text><rect x='82' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Янв</text><rect x='154' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Фев</text><rect x='226' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Март</text><rect x='298' y='30' width='72' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Апр</text><rect x='10' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Магазин A</text><rect x='82' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>45</text><rect x='154' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>29</text><rect x='226' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>27</text><rect x='298' y='60' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>53</text><rect x='10' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='46' y='110' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Магазин Б</text><rect x='82' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='118' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>24</text><rect x='154' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>41</text><rect x='226' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='262' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>27</text><rect x='298' y='90' width='72' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='334' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>29</text></svg>"
+  },
+  {
+   "id": "t7-037",
+   "kind": "Арифметическая прогрессия",
+   "text": "Между числами 3 и 17 вставили 6 чисел так, что получилась последовательность с одинаковым шагом. Чему равен шаг?",
+   "answer": "2",
+   "wrong": [
+    "3",
+    "14",
+    "2,333",
+    "1"
+   ],
+   "why": "Всего 7 промежутков: (17 − 3) : 7 = 2."
+  },
+  {
+   "id": "t7-038",
+   "kind": "Сумма последовательности",
+   "text": "Найдите значение выражения 1 + 2 + 3 + … + 30.",
+   "answer": "465",
+   "wrong": [
+    "450",
+    "435",
+    "930",
+    "495"
+   ],
+   "why": "Пары 1 + 30, 2 + 29, … дают по 31, пар 15: 31 · 15 = 465."
+  },
+  {
+   "id": "t7-039",
+   "kind": "Геометрическая прогрессия",
+   "text": "Число бактерий удваивается каждый час. Сначала бактерий было 3. Сколько их будет через 7 ч?",
+   "answer": "384",
+   "wrong": [
+    "42",
+    "147",
+    "17",
+    "192"
+   ],
+   "why": "Каждый час умножаем на 2: 3 · 2^7 = 384."
+  },
+  {
+   "id": "t7-040",
+   "kind": "Закономерность",
+   "text": "Каждое следующее число больше предыдущего на 6, затем на 7, затем на 8 и так далее. Первое число 3. Найдите 6-е число.",
+   "answer": "43",
+   "wrong": [
+    "42",
+    "33",
+    "48",
+    "44"
+   ],
+   "why": "Числа: 3, 9, 16, 24, 33, 43."
+  }
+ ]
+}

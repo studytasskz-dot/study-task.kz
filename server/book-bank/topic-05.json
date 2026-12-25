@@ -1,0 +1,533 @@
+{
+ "topic": 5,
+ "title": "Таблицы, множества, комбинаторика, вероятность",
+ "questions": [
+  {
+   "id": "t5-001",
+   "kind": "Вероятность",
+   "text": "В мешке 5 красных, 7 синих и 6 зелёных шаров, одинаковых на ощупь. Наугад достают один шар. Какова вероятность, что он синий?",
+   "answer": "7/18",
+   "wrong": [
+    "11/18",
+    "7/11",
+    "1/3",
+    "5/18"
+   ],
+   "why": "Всего шаров 18, синих 7. Вероятность 7/18."
+  },
+  {
+   "id": "t5-002",
+   "kind": "Комбинаторика",
+   "text": "В меню 3 вида пиццы и 4 вида сока. Можно взять набор из пиццы и сока, а ещё на выбор десерт или ничего (2 варианта: «с десертом» или «без»). Сколько разных вариантов заказа?",
+   "answer": "24",
+   "wrong": [
+    "12",
+    "9",
+    "27",
+    "36"
+   ],
+   "why": "Пицца 3 · сок 4 · десерт 2 = 24."
+  },
+  {
+   "id": "t5-003",
+   "kind": "Круги Эйлера",
+   "text": "На рисунке показаны ученики класса, которые ходят на футбол и на шахматы. Числа показывают, сколько учеников в каждой части; число в правом нижнем углу — те, кто не ходит ни туда, ни туда. Сколько всего учеников в классе?",
+   "answer": "27",
+   "wrong": [
+    "25",
+    "31",
+    "21",
+    "33"
+   ],
+   "why": "Складываем все части: 9 + 6 + 10 + 2 = 27.",
+   "figure": "<svg viewBox='0 0 380 200' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Круги Эйлера'><rect x='6' y='6' width='368' height='188' rx='14' fill='#F8FAFF' stroke='#93C5FD' stroke-width='2'/><circle cx='150' cy='100' r='62' fill='#2563EB' fill-opacity='.35' stroke='#2563EB' stroke-width='3'/><circle cx='230' cy='100' r='62' fill='#F59E0B' fill-opacity='.35' stroke='#F59E0B' stroke-width='3'/><text x='115' y='106' font-family='Arial' text-anchor='middle' font-weight='700' font-size='20' fill='#172554'>9</text><text x='190' y='106' font-family='Arial' text-anchor='middle' font-weight='700' font-size='20' fill='#172554'>6</text><text x='265' y='106' font-family='Arial' text-anchor='middle' font-weight='700' font-size='20' fill='#172554'>10</text><text x='150' y='28' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#1D4ED8'>Футбол</text><text x='230' y='28' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#B45309'>Шахматы</text><text x='352' y='184' font-family='Arial' text-anchor='end' font-weight='700' font-size='15' fill='#64748B'>2</text></svg>"
+  },
+  {
+   "id": "t5-004",
+   "kind": "Размещения",
+   "text": "6 друзей (Айя, Бек, Дана, Ерлан, Жанар, Зере) обмениваются открытками: каждый отправляет каждому из остальных по одной открытке. Сколько всего открыток отправлено?",
+   "answer": "30",
+   "wrong": [
+    "15",
+    "36",
+    "12",
+    "31"
+   ],
+   "why": "Каждый отправляет 5 открыток, а друзей 6: 6 · 5 = 30. (Здесь А→Б и Б→А разные открытки, в отличие от рукопожатий.)"
+  },
+  {
+   "id": "t5-005",
+   "kind": "Комбинаторика",
+   "text": "Из города A в город B ведут 3 дороги, из B в C ведут 3 дороги, а из C в D 2. Сколькими способами можно проехать из A в D через B и C?",
+   "answer": "18",
+   "wrong": [
+    "8",
+    "9",
+    "21",
+    "17"
+   ],
+   "why": "На каждом участке выбираем независимо: 3 · 3 · 2 = 18."
+  },
+  {
+   "id": "t5-006",
+   "kind": "Перестановки",
+   "text": "5 друзей встали в очередь за билетами. Сколькими способами они могут выстроиться?",
+   "answer": "120",
+   "wrong": [
+    "25",
+    "10",
+    "125",
+    "115"
+   ],
+   "why": "Первым может быть любой из 5, вторым любой из 4, и так далее: 5 · 4 · 3 · 2 · 1 = 120."
+  },
+  {
+   "id": "t5-007",
+   "kind": "Множества",
+   "text": "В классе 33 человек. 18 из них читают фантастику, 16 читают детективы, а 5 читают и то и другое. Сколько человек не читают ни фантастику, ни детективы?",
+   "answer": "4",
+   "wrong": [
+    "9",
+    "29",
+    "5",
+    "3"
+   ],
+   "why": "Хотя бы что-то читают 18 + 16 − 5 = 29. Не читают ни то, ни другое 33 − 29 = 4."
+  },
+  {
+   "id": "t5-008",
+   "kind": "Ожидаемое число",
+   "text": "Вероятность того, что случайно выбранная деталь бракованная, равна 0,1. Сколько бракованных деталей в среднем будет среди 80 деталей?",
+   "answer": "8",
+   "wrong": [
+    "72",
+    "13",
+    "16",
+    "9"
+   ],
+   "why": "80 · 0,1 = 8."
+  },
+  {
+   "id": "t5-009",
+   "kind": "Комбинаторика",
+   "text": "Мадина выбирает наряд из одной футболки и одной юбки. Футболок у неё 4, юбок 3. Сколько разных нарядов можно составить?",
+   "answer": "12",
+   "wrong": [
+    "7",
+    "8",
+    "15",
+    "13"
+   ],
+   "why": "4 · 3 = 12."
+  },
+  {
+   "id": "t5-010",
+   "kind": "Размещения",
+   "text": "Сколько существует двузначных чисел, записанных разными цифрами из набора 1, 2, 3, 4?",
+   "answer": "12",
+   "wrong": [
+    "16",
+    "8",
+    "10",
+    "13"
+   ],
+   "why": "Цифра десятков: 4 способа, единиц: 3 способа (повторять нельзя). 4 · 3 = 12."
+  },
+  {
+   "id": "t5-011",
+   "kind": "Полигон частот",
+   "text": "На полигоне показано число солнечных дней по месяцам. В каком месяце солнечных дней было больше всего?",
+   "answer": "Фев",
+   "wrong": [
+    "Янв",
+    "Март",
+    "Апр",
+    "Май"
+   ],
+   "why": "Самая высокая точка полигона 25, это Фев.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Полигон частот'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Солнечных дней</text><line x1='26' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><polyline points='36.0,115.2 116.0,36.0 196.0,120.5 276.0,104.6 356.0,78.2' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round'/><circle cx='36.0' cy='115.2' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='36.0' y='104.2' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>10</text><text x='36.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Янв</text><circle cx='116.0' cy='36.0' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='116.0' y='25.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>25</text><text x='116.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Фев</text><circle cx='196.0' cy='120.5' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='196.0' y='109.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>9</text><text x='196.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Март</text><circle cx='276.0' cy='104.6' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='276.0' y='93.6' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>12</text><text x='276.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Апр</text><circle cx='356.0' cy='78.2' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='356.0' y='67.2' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>17</text><text x='356.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Май</text></svg>"
+  },
+  {
+   "id": "t5-012",
+   "kind": "Таблица",
+   "text": "В таблице указаны цена и количество купленных продуктов. Сколько тенге заплатили за все покупки?",
+   "answer": "3240",
+   "wrong": [
+    "1380",
+    "2760",
+    "3340",
+    "3190"
+   ],
+   "why": "Хлеб 200 · 2 = 400, молоко 480 · 3 = 1440, сыр 700 · 2 = 1400. Всего 3240.",
+   "figure": "<svg viewBox='0 0 380 160' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='25' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='80' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Товар</text><rect x='135' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Цена, тг</text><rect x='245' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='300' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Штук</text><rect x='25' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='80' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Хлеб</text><rect x='135' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>200</text><rect x='245' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='300' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>2</text><rect x='25' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='80' y='110' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Молоко</text><rect x='135' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>480</text><rect x='245' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='300' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>3</text><rect x='25' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='80' y='140' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Сыр</text><rect x='135' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='190' y='140' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>700</text><rect x='245' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='300' y='140' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>2</text></svg>"
+  },
+  {
+   "id": "t5-013",
+   "kind": "Ожидаемое число",
+   "text": "Игральный кубик бросили 240 раз. Сколько раз в среднем должна выпасть шестёрка?",
+   "answer": "40",
+   "wrong": [
+    "80",
+    "120",
+    "200",
+    "20"
+   ],
+   "why": "Вероятность шестёрки 1/6, значит ожидаем 240 : 6 = 40 раз."
+  },
+  {
+   "id": "t5-014",
+   "kind": "Перестановки",
+   "text": "Сколько разных слов (в том числе бессмысленных) можно получить, переставляя буквы слова «МАК»?",
+   "answer": "6",
+   "wrong": [
+    "3",
+    "8",
+    "5",
+    "7"
+   ],
+   "why": "В слове 3 разных буквы, значит 3! = 6."
+  },
+  {
+   "id": "t5-015",
+   "kind": "Сочетания",
+   "text": "8 друзей встретились, и каждый пожал руку каждому из остальных по одному разу. Сколько всего рукопожатий?",
+   "answer": "28",
+   "wrong": [
+    "56",
+    "8",
+    "36",
+    "27"
+   ],
+   "why": "Каждая пара считается один раз: 8 · 7 : 2 = 28."
+  },
+  {
+   "id": "t5-016",
+   "kind": "Множества",
+   "text": "В классе 31 человек, и каждый изучает хотя бы один язык. Английский изучают 19 человек, немецкий 15. Сколько человек изучают только английский?",
+   "answer": "16",
+   "wrong": [
+    "19",
+    "4",
+    "18",
+    "17"
+   ],
+   "why": "Изучают оба языка 19 + 15 − 31 = 3. Только английский: 19 − 3 = 16."
+  },
+  {
+   "id": "t5-017",
+   "kind": "Противоположное событие",
+   "text": "Вероятность того, что сегодня пойдёт дождь, равна 0,2. Какова вероятность, что дождя не будет?",
+   "answer": "0,8",
+   "wrong": [
+    "0,2",
+    "1,2",
+    "0,1",
+    "0,7"
+   ],
+   "why": "События «дождь» и «нет дождя» противоположны: 1 − 0,2 = 0,8."
+  },
+  {
+   "id": "t5-018",
+   "kind": "Противоположное событие",
+   "text": "В коробке 29 карандашей, из них 3 сломаны. Наугад берут один карандаш. Какова вероятность, что он целый?",
+   "answer": "26/29",
+   "wrong": [
+    "3/29",
+    "26/3",
+    "1/29",
+    "13/16"
+   ],
+   "why": "Целых 26 из 29, вероятность 26/29."
+  },
+  {
+   "id": "t5-019",
+   "kind": "Таблица",
+   "text": "В таблице показано, сколько учеников учится в параллельных классах. Сколько всего учеников в четырёх классах?",
+   "answer": "92",
+   "wrong": [
+    "96",
+    "104",
+    "66",
+    "23"
+   ],
+   "why": "26 + 21 + 26 + 19 = 92.",
+   "figure": "<svg viewBox='0 0 380 190' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='80' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Класс</text><rect x='190' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Учеников</text><rect x='80' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>5А</text><rect x='190' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>26</text><rect x='80' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='110' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>5Б</text><rect x='190' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>21</text><rect x='80' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='140' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>5В</text><rect x='190' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='140' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>26</text><rect x='80' y='150' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='170' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>6А</text><rect x='190' y='150' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='170' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>19</text></svg>"
+  },
+  {
+   "id": "t5-020",
+   "kind": "Комбинаторика",
+   "text": "В кафе можно выбрать 3 вида супа, 2 вида второго блюда и 2 вида напитка. Сколько разных обедов из трёх блюд можно составить?",
+   "answer": "12",
+   "wrong": [
+    "7",
+    "6",
+    "15",
+    "10"
+   ],
+   "why": "Выборы независимы, поэтому перемножаем: 3 · 2 · 2 = 12."
+  },
+  {
+   "id": "t5-021",
+   "kind": "Вероятность",
+   "text": "Из карточек с числами от 1 до 15 наугад берут одну. Какова вероятность, что число на ней кратно 5?",
+   "answer": "1/5",
+   "wrong": [
+    "1/3",
+    "1/4",
+    "1/6",
+    "4/15"
+   ],
+   "why": "Кратны 5: 5, 10, 15, всего 3 из 15. Вероятность 1/5."
+  },
+  {
+   "id": "t5-022",
+   "kind": "Вероятность",
+   "text": "Дважды бросают игральный кубик. Какова вероятность, что сумма выпавших очков равна 5?",
+   "answer": "1/9",
+   "wrong": [
+    "1/6",
+    "1/12",
+    "2/3",
+    "5/36"
+   ],
+   "why": "Всего исходов 36. Сумма 5 получается в 4 случаях. Вероятность 1/9."
+  },
+  {
+   "id": "t5-023",
+   "kind": "Вероятность",
+   "text": "Монету бросают 4 раза. Какова вероятность, что орёл выпадет ровно 3 раза?",
+   "answer": "1/4",
+   "wrong": [
+    "1/16",
+    "1/2",
+    "3/4",
+    "5/16"
+   ],
+   "why": "Всего исходов 16, подходящих 4. Вероятность 1/4."
+  },
+  {
+   "id": "t5-024",
+   "kind": "Множества",
+   "text": "Все 29 человек в классе ходят хотя бы в один кружок: 18 в робототехнику, 13 в рисование. Сколько человек ходит в оба кружка?",
+   "answer": "2",
+   "wrong": [
+    "11",
+    "31",
+    "4",
+    "5"
+   ],
+   "why": "Сумма 18 + 13 = 31 считает тех, кто в обоих кружках, дважды. Лишнее 31 − 29 = 2 человек."
+  },
+  {
+   "id": "t5-025",
+   "kind": "Размещения",
+   "text": "Из 7 кандидатов выбирают председателя, его заместителя и секретаря (разные люди). Сколькими способами это можно сделать?",
+   "answer": "210",
+   "wrong": [
+    "21",
+    "42",
+    "217",
+    "5040"
+   ],
+   "why": "Председатель: 7 способов, заместитель: 6, секретарь: 5. 7 · 6 · 5 = 210."
+  },
+  {
+   "id": "t5-026",
+   "kind": "Вероятность",
+   "text": "Игральный кубик бросают один раз. Какова вероятность, что выпадет число очков, большее 4?",
+   "answer": "1/3",
+   "wrong": [
+    "2/3",
+    "1/6",
+    "1/2",
+    "1/7"
+   ],
+   "why": "Подходят числа 5…6, это 2 исхода из 6."
+  },
+  {
+   "id": "t5-027",
+   "kind": "Сочетания",
+   "text": "Из 6 учеников нужно выбрать троих для участия в олимпиаде (порядок не важен). Сколькими способами это можно сделать?",
+   "answer": "20",
+   "wrong": [
+    "120",
+    "40",
+    "18",
+    "14"
+   ],
+   "why": "Если порядок важен, получилось бы 6 · 5 · 4 = 120. Одну и ту же тройку мы посчитали 3! = 6 раз, значит 120 : 6 = 20."
+  },
+  {
+   "id": "t5-028",
+   "kind": "Сочетания",
+   "text": "Сколько диагоналей и сторон вместе (то есть отрезков, соединяющих пары вершин) у выпуклого 7-угольника?",
+   "answer": "21",
+   "wrong": [
+    "14",
+    "7",
+    "42",
+    "28"
+   ],
+   "why": "Любые две вершины дают отрезок: 7 · 6 : 2 = 21."
+  },
+  {
+   "id": "t5-029",
+   "kind": "Вероятность",
+   "text": "Два кубика бросают одновременно. Какова вероятность, что произведение очков больше 25?",
+   "answer": "1/12",
+   "wrong": [
+    "1/2",
+    "1/36",
+    "1/9",
+    "11/12"
+   ],
+   "why": "Перебираем 36 пар: подходит 3. Вероятность 1/12."
+  },
+  {
+   "id": "t5-030",
+   "kind": "Независимые события",
+   "text": "Вероятность того, что первый лифт исправен, равна 0,7, а второй 0,9. Какова вероятность, что хотя бы один лифт исправен?",
+   "answer": "0,97",
+   "wrong": [
+    "0,63",
+    "1,6",
+    "0,03",
+    "0,9"
+   ],
+   "why": "Противоположное событие «оба сломаны»: 0,3 · 0,1 = 0,03. Тогда 1 − это = 0,97."
+  },
+  {
+   "id": "t5-031",
+   "kind": "С повторениями",
+   "text": "Сколько трёхзначных чисел можно составить из цифр 1, 2, 3, если цифры могут повторяться?",
+   "answer": "27",
+   "wrong": [
+    "9",
+    "6",
+    "26",
+    "30"
+   ],
+   "why": "На каждое из 3 мест выбираем любую из 3 цифр: 3³ = 27."
+  },
+  {
+   "id": "t5-032",
+   "kind": "Гистограмма",
+   "text": "На гистограмме показано, сколько школьников набрали баллы в каждом из интервалов (интервал «10–20» включает только 10…19). Сколько школьников набрали от 10 до 29 баллов?",
+   "answer": "19",
+   "wrong": [
+    "30",
+    "10",
+    "13",
+    "21"
+   ],
+   "why": "Нужны два столбца: 10 + 9 = 19.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Диаграмма'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Число школьников</text><line x1='30' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><rect x='59.2' y='74.2' width='46' height='93.8' rx='5' fill='#2563EB'/><text x='82.2' y='68.2' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>7</text><text x='82.2' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>0–10</text><rect x='134.4' y='34.0' width='46' height='134.0' rx='5' fill='#2563EB'/><text x='157.4' y='28.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>10</text><text x='157.4' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>10–20</text><rect x='209.6' y='47.4' width='46' height='120.6' rx='5' fill='#2563EB'/><text x='232.6' y='41.4' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>9</text><text x='232.6' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>20–30</text><rect x='284.8' y='114.4' width='46' height='53.6' rx='5' fill='#2563EB'/><text x='307.8' y='108.4' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>4</text><text x='307.8' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>30–40</text></svg>"
+  },
+  {
+   "id": "t5-033",
+   "kind": "Вероятность",
+   "text": "На десяти карточках записаны числа 38, 33, 14, 27, 9, 35, 8, 6, 39, 45. Из них наугад выбирают одну. Какова вероятность, что число делится на 3?",
+   "answer": "3/5",
+   "wrong": [
+    "2/5",
+    "2/3",
+    "1/3",
+    "7/10"
+   ],
+   "why": "Делятся на 3: 33, 27, 9, 6, 39, 45, всего 6 из 10. Вероятность 3/5."
+  },
+  {
+   "id": "t5-034",
+   "kind": "Комбинаторика",
+   "text": "Для каждой из 6 лампочек гирлянды можно выбрать: включена или выключена. Сколько существует разных состояний гирлянды?",
+   "answer": "64",
+   "wrong": [
+    "12",
+    "36",
+    "63",
+    "66"
+   ],
+   "why": "У каждой лампочки 2 состояния, лампочек 6, значит 2^6 = 64."
+  },
+  {
+   "id": "t5-035",
+   "kind": "Вероятность",
+   "text": "В мешке 4 белых и 5 чёрных шаров. Не глядя вынимают два шара подряд (первый не возвращают). Какова вероятность, что оба шара белые?",
+   "answer": "1/6",
+   "wrong": [
+    "4/9",
+    "16/81",
+    "4/27",
+    "1/9"
+   ],
+   "why": "Первый белый: 4/9. Второй белый: 3/8. Перемножаем: 1/6."
+  },
+  {
+   "id": "t5-036",
+   "kind": "Частота",
+   "text": "Из 200 проверенных лампочек 8 оказались бракованными. Найдите относительную частоту брака.",
+   "answer": "0,04",
+   "wrong": [
+    "0,042",
+    "25",
+    "0,4",
+    "0,02"
+   ],
+   "why": "8 : 200 = 0,04."
+  },
+  {
+   "id": "t5-037",
+   "kind": "Независимые события",
+   "text": "Первый стрелок попадает в цель с вероятностью 0,6, второй с вероятностью 0,5. Каждый стреляет один раз. Какова вероятность, что попадут оба?",
+   "answer": "0,3",
+   "wrong": [
+    "1,1",
+    "0,55",
+    "0,2",
+    "0,5"
+   ],
+   "why": "События независимы, вероятности перемножаются: 0,6 · 0,5 = 0,3."
+  },
+  {
+   "id": "t5-038",
+   "kind": "Круги Эйлера",
+   "text": "На рисунке показано, сколько школьников занимается плаванием, теннисом и обоими видами сразу. Сколько школьников занимается плаванием (всего)?",
+   "answer": "8",
+   "wrong": [
+    "6",
+    "13",
+    "2",
+    "7"
+   ],
+   "why": "Плаванием занимаются и те, кто только плавает, и те, кто занимается обоими: 6 + 2 = 8.",
+   "figure": "<svg viewBox='0 0 380 200' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Круги Эйлера'><rect x='6' y='6' width='368' height='188' rx='14' fill='#F8FAFF' stroke='#93C5FD' stroke-width='2'/><circle cx='150' cy='100' r='62' fill='#2563EB' fill-opacity='.35' stroke='#2563EB' stroke-width='3'/><circle cx='230' cy='100' r='62' fill='#F59E0B' fill-opacity='.35' stroke='#F59E0B' stroke-width='3'/><text x='115' y='106' font-family='Arial' text-anchor='middle' font-weight='700' font-size='20' fill='#172554'>6</text><text x='190' y='106' font-family='Arial' text-anchor='middle' font-weight='700' font-size='20' fill='#172554'>2</text><text x='265' y='106' font-family='Arial' text-anchor='middle' font-weight='700' font-size='20' fill='#172554'>5</text><text x='150' y='28' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#1D4ED8'>Плавание</text><text x='230' y='28' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#B45309'>Теннис</text></svg>"
+  },
+  {
+   "id": "t5-039",
+   "kind": "Вероятность",
+   "text": "В лотерее 30 билетов, из них 6 выигрышных. Покупают один билет. Какова вероятность выигрыша?",
+   "answer": "1/5",
+   "wrong": [
+    "4/5",
+    "1/4",
+    "1/6",
+    "1/10"
+   ],
+   "why": "Благоприятных исходов 6, всех 30. Вероятность 1/5."
+  },
+  {
+   "id": "t5-040",
+   "kind": "Полигон частот",
+   "text": "Полигон показывает число жителей посёлка (в сотнях) по годам. На сколько сотен изменилась численность с 2023 к 2024 году (по модулю)?",
+   "answer": "33",
+   "wrong": [
+    "28",
+    "61",
+    "43",
+    "19"
+   ],
+   "why": "|28 − 61| = 33.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Полигон частот'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Жителей, сотен</text><line x1='26' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><polyline points='36.0,66.3 116.0,49.0 196.0,113.9 276.0,36.0 356.0,107.4' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round'/><circle cx='36.0' cy='66.3' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='36.0' y='55.3' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>47</text><text x='36.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>2020</text><circle cx='116.0' cy='49.0' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='116.0' y='38.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>55</text><text x='116.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>2021</text><circle cx='196.0' cy='113.9' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='196.0' y='102.9' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>25</text><text x='196.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>2022</text><circle cx='276.0' cy='36.0' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='276.0' y='25.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>61</text><text x='276.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>2023</text><circle cx='356.0' cy='107.4' r='5' fill='#2563EB' stroke='#fff' stroke-width='2'/><text x='356.0' y='96.4' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>28</text><text x='356.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>2024</text></svg>"
+  }
+ ]
+}

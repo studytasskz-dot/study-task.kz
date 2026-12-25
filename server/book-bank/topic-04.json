@@ -1,0 +1,532 @@
+{
+ "topic": 4,
+ "title": "Среднее арифметическое, размах, медиана и мода",
+ "questions": [
+  {
+   "id": "t4-001",
+   "kind": "Среднее арифметическое",
+   "text": "Четыре дня подряд на заводе делали по 7 станков в день, а в пятый день сделали 14. Сколько станков в среднем делали в день?",
+   "answer": "8,4",
+   "wrong": [
+    "7",
+    "14",
+    "10,5",
+    "42"
+   ],
+   "why": "Всего 28 + 14 = 42 станков за 5 дней. 42 : 5 = 8,4."
+  },
+  {
+   "id": "t4-002",
+   "kind": "Мода",
+   "text": "В магазине за день купили обувь таких размеров: 39, 42, 43, 38, 39, 39, 41, 36. Какой размер самый популярный?",
+   "answer": "39",
+   "wrong": [
+    "43",
+    "36",
+    "40",
+    "38"
+   ],
+   "why": "Размер 39 продали чаще всего (3 раза). Это и есть мода."
+  },
+  {
+   "id": "t4-003",
+   "kind": "Среднее арифметическое",
+   "text": "Найдите среднее арифметическое чисел 2,5; 4,5; 2,5; 1,5.",
+   "answer": "2,75",
+   "wrong": [
+    "3,25",
+    "2,25",
+    "11",
+    "2,5"
+   ],
+   "why": "Сумма 11, делим на 4: 2,75."
+  },
+  {
+   "id": "t4-004",
+   "kind": "Среднее двух групп",
+   "text": "В классе 10 девочек, их средний рост 150 см, и 15 мальчиков, их средний рост 165 см. Каков средний рост всего класса (см)?",
+   "answer": "159",
+   "wrong": [
+    "157,5",
+    "165",
+    "150",
+    "160"
+   ],
+   "why": "Сумма ростов: 10 · 150 + 15 · 165 = 3975. Учеников 25. Среднее 159."
+  },
+  {
+   "id": "t4-005",
+   "kind": "Таблица частот",
+   "text": "В таблице показано, сколько пар обуви каждого размера продали за день. Какой размер самый популярный?",
+   "answer": "38",
+   "wrong": [
+    "36",
+    "40",
+    "37",
+    "7"
+   ],
+   "why": "Больше всего продали размер 38 (7 пар). Это мода.",
+   "figure": "<svg viewBox='0 0 380 100' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='10' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Размер</text><rect x='70' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>36</text><rect x='130' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>37</text><rect x='190' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>38</text><rect x='250' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>39</text><rect x='310' y='30' width='60' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>40</text><rect x='10' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='40' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Пар</text><rect x='70' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='100' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>3</text><rect x='130' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='160' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>5</text><rect x='190' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='220' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>7</text><rect x='250' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='280' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>6</text><rect x='310' y='60' width='60' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='340' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>2</text></svg>"
+  },
+  {
+   "id": "t4-006",
+   "kind": "Среднее двух групп",
+   "text": "В одной группе 2 спортсмена со средним весом 89 кг, в другой 2 спортсмена со средним весом 63 кг. Каков средний вес всех спортсменов вместе (кг)?",
+   "answer": "76",
+   "wrong": [
+    "89",
+    "63",
+    "78",
+    "77"
+   ],
+   "why": "Общий вес 2 · 89 + 2 · 63 = 304. Спортсменов 4. 304 : 4 = 76."
+  },
+  {
+   "id": "t4-007",
+   "kind": "Медиана",
+   "text": "Рост пяти баскетболистов в сантиметрах: 168, 167, 165, 160, 175. Найдите медиану роста.",
+   "answer": "167",
+   "wrong": [
+    "165",
+    "175",
+    "160",
+    "168"
+   ],
+   "why": "По порядку: 160, 165, 167, 168, 175. Средний по счёту 167 см."
+  },
+  {
+   "id": "t4-008",
+   "kind": "Медиана и размах",
+   "text": "Баллы пяти участников олимпиады: 40, 46, 97, 90, 83. Чему равна разность между медианой и размахом (медиана минус размах)?",
+   "answer": "26",
+   "wrong": [
+    "140",
+    "57",
+    "83",
+    "27"
+   ],
+   "why": "По порядку: 40, 46, 83, 90, 97. Медиана 83, размах 97 − 40 = 57. Разность 83 − 57 = 26."
+  },
+  {
+   "id": "t4-009",
+   "kind": "Сумма по среднему",
+   "text": "Среднее арифметическое 9 чисел равно 7. Чему равна сумма этих чисел?",
+   "answer": "63",
+   "wrong": [
+    "16",
+    "7",
+    "72",
+    "54"
+   ],
+   "why": "Среднее = сумма : количество, поэтому сумма 7 · 9 = 63."
+  },
+  {
+   "id": "t4-010",
+   "kind": "Изменение среднего",
+   "text": "Средний возраст пяти игроков команды 12 лет. Из команды ушёл игрок, которому 16 лет. Каким стал средний возраст оставшихся четырёх игроков?",
+   "answer": "11",
+   "wrong": [
+    "12",
+    "14",
+    "16",
+    "10"
+   ],
+   "why": "Сумма возрастов 60. Без ушедшего 44. Делим на 4: 11."
+  },
+  {
+   "id": "t4-011",
+   "kind": "Таблица частот",
+   "text": "За контрольную в классе поставили: «5» — 6 шт., «4» — 6 шт., «3» — 3 шт. Найдите средний балл.",
+   "answer": "4,2",
+   "wrong": [
+    "4",
+    "5,2",
+    "6",
+    "3,2"
+   ],
+   "why": "Сумма баллов 30 + 24 + 9 = 63. Оценок 15. 63 : 15 = 4.2."
+  },
+  {
+   "id": "t4-012",
+   "kind": "Средняя скорость",
+   "text": "Велосипедист ехал 300 км со скоростью 30 км/ч, а потом ещё 300 км со скоростью 60 км/ч. Найдите среднюю скорость (км/ч).",
+   "answer": "40",
+   "wrong": [
+    "45",
+    "30",
+    "60",
+    "42"
+   ],
+   "why": "Время 300 : 30 + 300 : 60 = 10 + 5 = 15 ч. Путь 600 км. 600 : 15 = 40 км/ч."
+  },
+  {
+   "id": "t4-013",
+   "kind": "Медиана",
+   "text": "Найдите медиану шести чисел: 2, 16, 9, 22, 15, 19.",
+   "answer": "15,5",
+   "wrong": [
+    "15",
+    "16",
+    "13,8",
+    "31"
+   ],
+   "why": "По порядку: 2, 9, 15, 16, 19, 22. Два средних числа 15 и 16, медиана (15 + 16) : 2 = 15,5."
+  },
+  {
+   "id": "t4-014",
+   "kind": "Медиана",
+   "text": "Четыре бегуна пробежали дистанцию за 17, 18, 14, 25 секунд. Найдите медиану времени (в секундах).",
+   "answer": "17,5",
+   "wrong": [
+    "17",
+    "18",
+    "18,5",
+    "39"
+   ],
+   "why": "По порядку: 14, 17, 18, 25. Медиана (17 + 18) : 2 = 17,5."
+  },
+  {
+   "id": "t4-015",
+   "kind": "Диаграмма",
+   "text": "На диаграмме показано, сколько страниц прочитал Арман за каждый день недели. Сколько страниц в среднем он читал в день?",
+   "answer": "11",
+   "wrong": [
+    "18",
+    "12",
+    "13",
+    "55"
+   ],
+   "why": "Сумма 6 + 18 + 6 + 13 + 12 = 55. 55 : 5 = 11.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Диаграмма'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Страниц за день</text><line x1='30' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><rect x='46.7' y='123.3' width='46' height='44.7' rx='5' fill='#2563EB'/><text x='69.7' y='117.3' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>6</text><text x='69.7' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Пн</text><rect x='109.3' y='34.0' width='46' height='134.0' rx='5' fill='#2563EB'/><text x='132.3' y='28.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>18</text><text x='132.3' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Вт</text><rect x='172.0' y='123.3' width='46' height='44.7' rx='5' fill='#2563EB'/><text x='195.0' y='117.3' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>6</text><text x='195.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Ср</text><rect x='234.7' y='71.2' width='46' height='96.8' rx='5' fill='#2563EB'/><text x='257.7' y='65.2' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>13</text><text x='257.7' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Чт</text><rect x='297.3' y='78.7' width='46' height='89.3' rx='5' fill='#2563EB'/><text x='320.3' y='72.7' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>12</text><text x='320.3' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Пт</text></svg>"
+  },
+  {
+   "id": "t4-016",
+   "kind": "Размах и среднее",
+   "text": "Результаты трёх прыжков в длину (дм): 8, 13, 20. Найдите размах результатов (дм).",
+   "answer": "12",
+   "wrong": [
+    "14",
+    "13",
+    "20",
+    "8"
+   ],
+   "why": "Наибольший 20, наименьший 8, размах 12."
+  },
+  {
+   "id": "t4-017",
+   "kind": "Свойства показателей",
+   "text": "Каждое число ряда увеличили на 4. Как изменились среднее арифметическое и размах ряда?",
+   "answer": "Среднее выросло на 4, размах не изменился",
+   "wrong": [
+    "Среднее и размах выросли на 4",
+    "Среднее не изменилось, размах вырос на 4",
+    "Среднее выросло в 4 раза, размах не изменился",
+    "Ни среднее, ни размах не изменились"
+   ],
+   "why": "К среднему прибавится 4, потому что прибавлено к каждому числу. Расстояние между наибольшим и наименьшим останется тем же."
+  },
+  {
+   "id": "t4-018",
+   "kind": "Свойства показателей",
+   "text": "В ряду 5 чисел самое большое число заменили на число, ещё в несколько раз большее. Какой показатель при этом точно НЕ изменится?",
+   "answer": "Медиана",
+   "wrong": [
+    "Среднее арифметическое",
+    "Размах",
+    "Сумма чисел",
+    "Наибольшее число"
+   ],
+   "why": "Медиана это число в середине упорядоченного ряда, а самое большое число стоит с краю и на середину не влияет. Среднее и размах изменятся."
+  },
+  {
+   "id": "t4-019",
+   "kind": "Среднее арифметическое",
+   "text": "Найдите среднее арифметическое всех натуральных чисел от 1 до 9.",
+   "answer": "5",
+   "wrong": [
+    "9",
+    "4,5",
+    "6",
+    "8"
+   ],
+   "why": "Числа расположены симметрично, среднее равно серединному числу (1 + 9) : 2 = 5."
+  },
+  {
+   "id": "t4-020",
+   "kind": "Диаграмма",
+   "text": "На диаграмме показано число очков, набранных командой в каждом из пяти матчей. Найдите медиану.",
+   "answer": "32",
+   "wrong": [
+    "27",
+    "37",
+    "33",
+    "31"
+   ],
+   "why": "По порядку: 27, 31, 32, 34, 37. Медиана 32.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Диаграмма'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Очков за матч</text><line x1='30' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><rect x='46.7' y='34.0' width='46' height='134.0' rx='5' fill='#2563EB'/><text x='69.7' y='28.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>37</text><text x='69.7' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>1</text><rect x='109.3' y='44.9' width='46' height='123.1' rx='5' fill='#2563EB'/><text x='132.3' y='38.9' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>34</text><text x='132.3' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>2</text><rect x='172.0' y='70.2' width='46' height='97.8' rx='5' fill='#2563EB'/><text x='195.0' y='64.2' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>27</text><text x='195.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>3</text><rect x='234.7' y='52.1' width='46' height='115.9' rx='5' fill='#2563EB'/><text x='257.7' y='46.1' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>32</text><text x='257.7' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>4</text><rect x='297.3' y='55.7' width='46' height='112.3' rx='5' fill='#2563EB'/><text x='320.3' y='49.7' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>31</text><text x='320.3' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>5</text></svg>"
+  },
+  {
+   "id": "t4-021",
+   "kind": "Средняя скорость",
+   "text": "Автомобиль проехал путь из A в B со скоростью 60 км/ч, а обратно по той же дороге со скоростью 40 км/ч. Найдите среднюю скорость на всём пути (км/ч).",
+   "answer": "48",
+   "wrong": [
+    "50",
+    "20",
+    "52",
+    "49"
+   ],
+   "why": "Пусть путь в одну сторону S. Время 1/60S + 1/40S, весь путь 2S. Средняя скорость 2ab : (a + b) = 48. (А не простое среднее 50.)"
+  },
+  {
+   "id": "t4-022",
+   "kind": "Изменение среднего",
+   "text": "Среднее арифметическое шести чисел равно 17. Одно из чисел, равное 32, вычеркнули. Найдите среднее оставшихся пяти чисел.",
+   "answer": "14",
+   "wrong": [
+    "17",
+    "16",
+    "24,5",
+    "15"
+   ],
+   "why": "Сумма шести 102. Без 32 остаётся 70. Делим на 5: 14."
+  },
+  {
+   "id": "t4-023",
+   "kind": "Изменение среднего",
+   "text": "Среднее арифметическое четырёх чисел равно 12. К ним добавили число 27. Чему стало равно среднее арифметическое пяти чисел?",
+   "answer": "15",
+   "wrong": [
+    "19,5",
+    "13",
+    "27",
+    "12"
+   ],
+   "why": "Сумма четырёх чисел 48. С новым числом 75. Делим на 5: 15."
+  },
+  {
+   "id": "t4-024",
+   "kind": "Недостающее число",
+   "text": "За четыре контрольные Дана получила оценки 5, 3, 5, 3. Какую оценку нужно получить за пятую контрольную, чтобы средний балл стал равен 4?",
+   "answer": "4",
+   "wrong": [
+    "2",
+    "5",
+    "3",
+    "6"
+   ],
+   "why": "Сумма пяти оценок должна быть 4 · 5 = 20. Сейчас 16, значит нужно 4."
+  },
+  {
+   "id": "t4-025",
+   "kind": "Размах",
+   "text": "Найдите размах ряда: 31, 48, 11, 13, 55, 38.",
+   "answer": "44",
+   "wrong": [
+    "55",
+    "11",
+    "45",
+    "33"
+   ],
+   "why": "Наибольшее 55, наименьшее 11. Размах 55 − 11 = 44."
+  },
+  {
+   "id": "t4-026",
+   "kind": "Среднее арифметическое",
+   "text": "Температура воздуха в 15:00 четыре дня подряд была 40°, 22°, 26°, 36°. Какой была средняя температура в 15:00?",
+   "answer": "31",
+   "wrong": [
+    "33",
+    "29",
+    "124",
+    "40"
+   ],
+   "why": "(40 + 22 + 26 + 36) : 4 = 31."
+  },
+  {
+   "id": "t4-027",
+   "kind": "Таблица",
+   "text": "В таблице указано, сколько приседаний сделали ученики. Сколько приседаний в среднем сделал один ученик?",
+   "answer": "18",
+   "wrong": [
+    "20",
+    "19",
+    "72",
+    "17"
+   ],
+   "why": "(20 + 16 + 20 + 16) : 4 = 18.",
+   "figure": "<svg viewBox='0 0 380 190' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Таблица'><rect x='80' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Ученик</text><rect x='190' y='30' width='110' height='30' fill='#DBEAFE' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='50' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Приседаний</text><rect x='80' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='80' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Нурлан</text><rect x='190' y='60' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='80' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>20</text><rect x='80' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='110' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Аида</text><rect x='190' y='90' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='110' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>16</text><rect x='80' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='140' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Ержан</text><rect x='190' y='120' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='140' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>20</text><rect x='80' y='150' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='135' y='170' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>Мадина</text><rect x='190' y='150' width='110' height='30' fill='#fff' stroke='#93C5FD' stroke-width='1.5'/><text x='245' y='170' text-anchor='middle' font-family='Arial' font-weight='400' font-size='14' fill='#172554'>16</text></svg>"
+  },
+  {
+   "id": "t4-028",
+   "kind": "Диаграмма",
+   "text": "По диаграмме найдите размах: на сколько наибольший сбор макулатуры отличается от наименьшего (кг).",
+   "answer": "24",
+   "wrong": [
+    "35",
+    "11",
+    "26",
+    "23"
+   ],
+   "why": "Наибольший столбец 35, наименьший 11. Размах 24.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Диаграмма'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Макулатура, кг</text><line x1='30' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><rect x='46.7' y='125.9' width='46' height='42.1' rx='5' fill='#2563EB'/><text x='69.7' y='119.9' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>11</text><text x='69.7' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>5А</text><rect x='109.3' y='45.5' width='46' height='122.5' rx='5' fill='#2563EB'/><text x='132.3' y='39.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>32</text><text x='132.3' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>5Б</text><rect x='172.0' y='83.8' width='46' height='84.2' rx='5' fill='#2563EB'/><text x='195.0' y='77.8' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>22</text><text x='195.0' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>5В</text><rect x='234.7' y='34.0' width='46' height='134.0' rx='5' fill='#2563EB'/><text x='257.7' y='28.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>35</text><text x='257.7' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>5Г</text><rect x='297.3' y='102.9' width='46' height='65.1' rx='5' fill='#2563EB'/><text x='320.3' y='96.9' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>17</text><text x='320.3' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>5Д</text></svg>"
+  },
+  {
+   "id": "t4-029",
+   "kind": "Свойства показателей",
+   "text": "Каждый из 10 игроков набрал ровно 14 очков. Какое утверждение верно?",
+   "answer": "Размах равен 0, среднее равно моде",
+   "wrong": [
+    "Размах равен 14",
+    "Мода не существует, размах равен 0",
+    "Среднее больше медианы",
+    "Среднее равно 10"
+   ],
+   "why": "Все числа одинаковы, поэтому наибольшее и наименьшее равны, размах 0. Среднее, медиана и мода тоже равны 14."
+  },
+  {
+   "id": "t4-030",
+   "kind": "Недостающее число",
+   "text": "Среднее арифметическое двух чисел равно 11. Одно из них 7. Найдите другое число.",
+   "answer": "15",
+   "wrong": [
+    "11",
+    "18",
+    "4",
+    "22"
+   ],
+   "why": "Сумма двух чисел 11 · 2 = 22. Другое число 22 − 7 = 15."
+  },
+  {
+   "id": "t4-031",
+   "kind": "Среднее арифметическое",
+   "text": "Шесть учеников решили столько задач: 2, 5, 8, 2, 4, 9. Сколько задач в среднем решил один ученик?",
+   "answer": "5",
+   "wrong": [
+    "6",
+    "4",
+    "30",
+    "4,5"
+   ],
+   "why": "Всего 30 задач на 6 учеников: 30 : 6 = 5."
+  },
+  {
+   "id": "t4-032",
+   "kind": "Диаграмма",
+   "text": "На диаграмме показано число посетителей кафе (человек) по месяцам. Найдите среднее число посетителей за месяц.",
+   "answer": "36",
+   "wrong": [
+    "55",
+    "35",
+    "39",
+    "144"
+   ],
+   "why": "(55 + 26 + 20 + 43) : 4 = 36.",
+   "figure": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Диаграмма'><text x='190' y='16' font-family='Arial' text-anchor='middle' font-weight='700' font-size='13' fill='#64748B'>Посетителей в месяц</text><line x1='30' y1='168' x2='370' y2='168' stroke='#93C5FD' stroke-width='2'/><rect x='59.2' y='34.0' width='46' height='134.0' rx='5' fill='#2563EB'/><text x='82.2' y='28.0' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>55</text><text x='82.2' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Янв</text><rect x='134.4' y='104.7' width='46' height='63.3' rx='5' fill='#2563EB'/><text x='157.4' y='98.7' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>26</text><text x='157.4' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Фев</text><rect x='209.6' y='119.3' width='46' height='48.7' rx='5' fill='#2563EB'/><text x='232.6' y='113.3' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>20</text><text x='232.6' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Март</text><rect x='284.8' y='63.2' width='46' height='104.8' rx='5' fill='#2563EB'/><text x='307.8' y='57.2' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#172554'>43</text><text x='307.8' y='188' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='#1E3A5F'>Апр</text></svg>"
+  },
+  {
+   "id": "t4-033",
+   "kind": "Свойства показателей",
+   "text": "Каждое число ряда умножили на 2. Как изменились среднее арифметическое и размах?",
+   "answer": "Оба увеличились в 2 раза",
+   "wrong": [
+    "Оба увеличились на 2",
+    "Среднее увеличилось в 2 раза, размах не изменился",
+    "Размах увеличился в 2 раза, среднее не изменилось",
+    "Оба не изменились"
+   ],
+   "why": "При умножении каждого числа на 2 сумма, а значит и среднее, увеличится в 2 раза. Размах (разность наибольшего и наименьшего) тоже в 2 раза."
+  },
+  {
+   "id": "t4-034",
+   "kind": "Медиана",
+   "text": "Найдите медиану ряда: 32, 24, 13, 2, 20, 37, 15.",
+   "answer": "20",
+   "wrong": [
+    "2",
+    "37",
+    "21",
+    "19"
+   ],
+   "why": "По порядку: 2, 13, 15, 20, 24, 32, 37. В середине, на 4-м месте, стоит 20."
+  },
+  {
+   "id": "t4-035",
+   "kind": "Среднее арифметическое",
+   "text": "Найдите среднее арифметическое чисел 5, 9, 6, 13, 22.",
+   "answer": "11",
+   "wrong": [
+    "12",
+    "55",
+    "9",
+    "22"
+   ],
+   "why": "Сумма 5 + 9 + 6 + 13 + 22 = 55. Делим на 5: 11."
+  },
+  {
+   "id": "t4-036",
+   "kind": "Среднее и медиана",
+   "text": "Пять чисел идут с одинаковым шагом 5: 6, 11, 16, 21, 26. Чему равна разница между их средним арифметическим и медианой?",
+   "answer": "0",
+   "wrong": [
+    "5",
+    "10",
+    "6",
+    "1"
+   ],
+   "why": "У арифметической прогрессии среднее и медиана совпадают: оба равны 16. Разница 0."
+  },
+  {
+   "id": "t4-037",
+   "kind": "Мода",
+   "text": "Найдите моду ряда: 8, 3, 7, 2, 5, 9, 7, 7.",
+   "answer": "7",
+   "wrong": [
+    "9",
+    "2",
+    "6",
+    "8"
+   ],
+   "why": "Число 7 встречается чаще остальных: 3 раза."
+  },
+  {
+   "id": "t4-038",
+   "kind": "Размах",
+   "text": "Ночью температура опускалась до −12°C, днём поднималась до 8°C (остальные замеры: −8°, 1°, 3°). Найдите размах температур.",
+   "answer": "20",
+   "wrong": [
+    "8",
+    "12",
+    "22",
+    "21"
+   ],
+   "why": "Размах = наибольшее − наименьшее = 8 − (−12) = 20."
+  },
+  {
+   "id": "t4-039",
+   "kind": "Недостающее число",
+   "text": "Среднее арифметическое пяти чисел равно 14. Четыре из них: 12, 23, 7, 10. Найдите пятое число.",
+   "answer": "18",
+   "wrong": [
+    "14",
+    "70",
+    "19",
+    "21"
+   ],
+   "why": "Сумма пяти чисел 14 · 5 = 70. Четыре известных дают 52, значит пятое 70 − 52 = 18."
+  },
+  {
+   "id": "t4-040",
+   "kind": "Мода и среднее",
+   "text": "В ряду чисел 2, 4, 4, 6, x мода равна 4, а среднее арифметическое равно 5. Найдите x.",
+   "answer": "9",
+   "wrong": [
+    "4",
+    "6",
+    "10",
+    "16"
+   ],
+   "why": "Сумма пяти чисел 5 · 5 = 25. Остальные дают 16, значит x = 25 − 16 = 9."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+__pycache__/
+.pytest_cache/
+.env*
+!.env.example
+.data/
+
+# рабочие материалы, не для сайта
+/рилс667/
+/рилс67/
+/портрет/
